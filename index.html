@@ -100,6 +100,136 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
 <body>
 <div class="wrap">
   <header class="top">
+    <div class="b-box"><div class="logo">✨</div><div><h1>Feed Studio</h1><p>Desain IG Pro & Anti-Typo</p></div></div>
+    <span class="pill" id="pill">9 Feed</span>
+  </header>
+
+  <section class="card">
+    <div class="st"><div class="stl"><span class="n">1</span>Foto Produk Utama</div><span class="tag0">Wajib untuk AI</span></div>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*" hidden>
+      <div class="d-ic" id="dIc">📸</div>
+      <div id="dCt"><span class="h1">Ketuk untuk pilih foto produk</span><span class="h2">Format JPG / PNG</span></div>
+    </label>
+    <div class="st gap"><div class="stl"><span class="n">2</span>Nama Brand / Usaha</div></div>
+    <input type="text" id="brand" value="Dapur Mama Bhoki" placeholder="Nama brand Anda">
+    <div class="st gap"><div class="stl"><span class="n">3</span>Kategori Bisnis</div></div>
+    <select id="cat">
+      <option value="food">Makanan · Kafe & Minuman</option>
+      <option value="food">Makanan · Katering & Kuliner</option>
+      <option value="fashion">Fashion & Aksesoris</option>
+      <option value="beauty">Kecantikan & Skincare</option>
+      <option value="service">Jasa Profesional</option>
+      <option value="property">Properti</option>
+      <option value="edu">Edukasi & Kursus</option>
+      <option value="health">Kesehatan & Kebugaran</option>
+      <option value="digital">Produk Digital</option>
+    </select>
+  </section>
+
+  <section class="card">
+    <div class="st"><div class="stl"><span class="n">4</span>Palet Warna Brand</div><span class="tag0">Ketuk preset</span></div>
+    <div class="cols">
+      <label class="cc"><div class="sw" id="sw1" style="background:#b84a27"><input type="color" id="c1" value="#b84a27"></div><span>Utama</span></label>
+      <label class="cc"><div class="sw" id="sw2" style="background:#fdf3e7"><input type="color" id="c2" value="#fdf3e7"></div><span>Latar</span></label>
+      <label class="cc"><div class="sw" id="sw3" style="background:#e09f3e"><input type="color" id="c3" value="#e09f3e"></div><span>Aksen</span></label>
+    </div>
+    <div class="pals" id="pals">
+      <button type="button" class="pb0" data-c="#b84a27,#fdf3e7,#e09f3e"><span class="dots"><i style="background:#b84a27"></i><i style="background:#fdf3e7"></i><i style="background:#e09f3e"></i></span>Kuliner Hangat</button>
+      <button type="button" class="pb0" data-c="#15803d,#f2fbf5,#f59e0b"><span class="dots"><i style="background:#15803d"></i><i style="background:#f2fbf5"></i><i style="background:#f59e0b"></i></span>Segar Alami</button>
+      <button type="button" class="pb0" data-c="#ff5a36,#fff8f0,#ffd166"><span class="dots"><i style="background:#ff5a36"></i><i style="background:#fff8f0"></i><i style="background:#ffd166"></i></span>Ceria Cerah</button>
+      <button type="button" class="pb0" data-c="#be185d,#fdf2f8,#f43f5e"><span class="dots"><i style="background:#be185d"></i><i style="background:#fdf2f8"></i><i style="background:#f43f5e"></i></span>Beauty</button>
+      <button type="button" class="pb0" data-c="#1d4ed8,#eff6ff,#38bdf8"><span class="dots"><i style="background:#1d4ed8"></i><i style="background:#eff6ff"></i><i style="background:#38bdf8"></i></span>Modern</button>
+    </div>
+
+    <div class="st gap"><div class="stl"><span class="n">5</span>Ukuran Desain</div></div>
+    <input type="hidden" id="ratio" value="4:5">
+    <div class="pgrid" id="rp">
+      <button type="button" class="op" data-v="1:1"><b>1:1</b><span>Feed Kotak</span></button>
+      <button type="button" class="op on" data-v="4:5"><b>4:5</b><span>Portrait</span></button>
+      <button type="button" class="op" data-v="9:16"><b>9:16</b><span>Story/Reels</span></button>
+      <button type="button" class="op" data-v="3:4"><b>3:4</b><span>Poster</span></button>
+      <button type="button" class="op" data-v="16:9"><b>16:9</b><span>Banner</span></button>
+    </div>
+
+    <div class="st gap"><div class="stl"><span class="n">6</span>Jumlah Postingan</div></div>
+    <input type="hidden" id="count" value="9">
+    <div class="crow" id="cp">
+      <button type="button" class="cp" data-v="1">1</button>
+      <button type="button" class="cp" data-v="3">3</button>
+      <button type="button" class="cp" data-v="6">6</button>
+      <button type="button" class="cp on" data-v="9">9</button>
+      <button type="button" class="cp" data-v="12">12</button>
+    </div>
+
+    <div class="st gap"><div class="stl"><span class="n">7</span>Info Singkat (Harga / WA)</div><span class="tag0">Opsional</span></div>
+    <textarea id="extra" rows="2" placeholder="mis. Mulai 15rb · WA 0878-7644-4013"></textarea>
+  </section>
+
+  <button type="button" class="stgl" id="tg">
+    <span>⚙️ Pengaturan API & Model AI</span>
+    <span class="kb" id="kb">Mode Prompt Gratis</span>
+  </button>
+  <div class="set" id="set">
+    <label>OpenRouter API Key (openrouter.ai/keys)</label>
+    <input type="password" id="key" placeholder="sk-or-v1-..." autocomplete="off">
+    <label class="chk"><input type="checkbox" id="rem"> Simpan key di browser ini</label>
+    <button type="button" id="clr" style="margin-top:5px;background:none;border:0;color:#d93829;font-size:12px;font-weight:700;cursor:pointer">Hapus key tersimpan</button>
+    <div class="ph">⚡ Model Cepat (Disarankan Gemini 3.1 untuk Teks Tajam)</div>
+    <div class="chips" id="chips"></div>
+    <div class="ph">🔍 Semua Model Gambar</div>
+    <div class="rec" id="rec">Memuat model…</div>
+    <div class="mt"><input type="text" id="mq" placeholder="Cari model…"><select id="msort"><option value="price">Termurah</option><option value="name">A–Z</option></select></div>
+    <label class="chk"><input type="checkbox" id="onlyRef" checked> Hanya model terima foto</label>
+    <div class="mbox" id="mbox"></div>
+    <label>ID Model Terpilih</label>
+    <input type="text" id="model" value="google/gemini-3.1-flash-image-preview">
+    <small id="mcnt"></small>
+  </div>
+
+  <div class="msg" id="msg"></div>
+  <div class="pw" id="pw"><div class="pbar"><div class="pfill" id="pf"></div></div><div class="ptxt" id="prog"></div></div>
+  <div class="grid" id="grid" style="--ar:4/5"></div>
+  <div class="tbar" id="tbar" style="display:none"><button type="button" class="bzip" id="dlAll">📦 Unduh Semua (.ZIP)</button></div>
+  <div class="sec" id="prsec" style="display:none"><h2>📋 Prompt Siap Salin</h2><div id="prs"></div></div>
+</div>
+
+<div class="dock"><div class="din"><button type="button" class="bgo" id="go">⚡ Generate 9 Feed</button></div></div>
+
+<div class="modal" id="modal">
+  <div class="mc"><img id="mImg" src=""><div class="ma"><button type="button" id="mCls">Tutup</button><button type="button" class="p" id="mDl">⬇️ Simpan</button></div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),
+st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}},
+esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let photo=null,results=[],curPr=[],genId=0;
+
+const CAT_SCENE={
+  food:'Commercial food & culinary social media design. Place the exact food dish realistically onto a warm textured wooden or ceramic tabletop with natural morning sunlight, soft realistic contact shadows, subtle steam, and appetizing editorial magazine graphic framing.',
+  fashion:'High-end editorial fashion lookbook graphic. Studio softbox lighting, subtle architectural shadow backdrop, modern geometric border frames, stylish magazine typography.',
+  beauty:'Luxury skincare & beauty social media poster. Soft diffused studio glow, clean aesthetic podium, subtle botanical or water-droplet accents, sleek minimalist editorial composition.',
+  default:'Modern commercial advertising social media poster. Layered depth cards, subtle drop shadows, clean geometric accents, textured premium background, agency-grade graphic design.'
+};
+
+const CONCEPTS=[
+  ['Hero Produk','HERO POST: Bold top title "SPESIAL HARI INI", large appetizing hero shot of the product on a styled surface, clean brand signature pill at the bottom.'],
+  ['Promo Spesial','PROMO POST: Diagonal split-card layout with a vibrant circular sticker badge "PROMO SPESIAL", dynamic product framing, and bold bottom CTA button "PESAN SEKARANG".'],
+  ['3 Keunggulan','FEATURES POST: Split editorial layout — product featured on the left, 3 sleek rounded badge cards on the right reading "100% SEGAR", "PORSI MANTAP", "SIAP ANTAR".'],
+  ['Menu & Harga','MENU SHOWCASE POST: Framed magazine card layout highlighting the product with a clean price tag ribbon and neat info banner at the bottom.'],
+  ['Testimoni','TESTIMONIAL POST: Warm lifestyle background with the product in the foreground and a floating white review card with 5 golden stars and quote "ENAK & BIKIN NAGIH!".'],
+  ['Di Balik Layar','BEHIND THE SCENES POST: Warm atmospheric kitchen/craft close-up mood with soft bokeh, rustic props, and minimal storytelling badge "DIBUAT FRESH SETIAP HARI".'],
+  ['Cara Pesan','HOW TO ORDER POST: Clean modern infographic poster with the product at the center and 3 numbered step pills: "1. PILIH MENU", "2. CHAT WA", "3. DIANTAR".'],
+  ['Tips & Fakta','EDITORIAL TIP POST: Bold modern typography poster with a framed circular product inset and clean graphic dividers reading "SARAPAN SEHAT & BERGIZI".'],
+  ['Ajakan Order','CLOSING CTA POST: High-impact banner with bold he:rgba(28,20,16,.82);display:none;place-items:center;padding:16px}.modal.open{display:grid}
+.mc{background:#fff;border-radius:20px;padding:11px;max-width:410px;width:100%}.mc img{width:100%;border-radius:13px;display:block}
+.ma{display:flex;gap:8px;margin-top:9px}.ma button{flex:1;padding:10px;border-radius:11px;border:1.5px solid var(--ln);background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.ma button.p{background:var(--pg);color:#fff;border:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
     <div class="b-box"><div class="logo">✨</div><div><h1>Feed Studio</h1><p>Konten IG konsisten sekali klik</p></div></div>
     <span class="pill" id="pill">9 Feed</span>
   </header>
