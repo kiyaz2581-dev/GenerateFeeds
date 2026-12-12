@@ -2,43 +2,46 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff6b4a">
 <title>Feed Studio – Generator Feed Instagram</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
 <style>
-:root{--p:#ff6b4a;--pd:#e84e2c;--pg:linear-gradient(135deg,#ff6b4a,#ff9238);--ps:#fff1ec;--sy:#fff8e1;--m:#10b981;--ms:#ecfdf5;--ink:#2a1e17;--mut:#7c6a5e;--ln:#f1e4d8;--bg:linear-gradient(180deg,#fff9f2,#ffefe2);--sh:0 10px 26px -6px rgba(232,93,58,.13)}
+:root{--p:#ff6b4a;--pd:#e84e2c;--pg:linear-gradient(135deg,#ff6b4a,#ff9238);--ps:#fff1ec;--sy:#fff8e1;--m:#10b981;--ms:#ecfdf5;--rd:#d93829;--ink:#2a1e17;--mut:#7c6a5e;--ln:#f1e4d8;--bg:linear-gradient(180deg,#fff9f2,#ffefe2);--sh:0 10px 26px -6px rgba(232,93,58,.13)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:14px 14px 104px;line-height:1.45}
-.wrap{max-width:500px;margin:0 auto}
+html,body{overscroll-behavior-y:none}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:14px 14px calc(114px + env(safe-area-inset-bottom));line-height:1.45}
+.wrap{max-width:520px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 14px}
-.b-box{display:flex;align-items:center;gap:11px}
-.logo{width:44px;height:44px;border-radius:15px;background:var(--pg);display:grid;place-items:center;color:#fff;font-size:21px;box-shadow:0 6px 14px rgba(255,107,74,.32);transform:rotate(-3deg)}
+.b-box{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:44px;height:44px;border-radius:15px;background:var(--pg);display:grid;place-items:center;color:#fff;font-size:21px;box-shadow:0 6px 14px rgba(255,107,74,.32);transform:rotate(-3deg);flex-shrink:0}
 .top h1{font-size:19px;font-weight:800;line-height:1.15}
 .top p{font-size:12px;color:var(--mut);font-weight:500}
-.pill{font-size:11.5px;font-weight:700;color:var(--pd);background:var(--sy);border:1.5px solid #ffe08a;border-radius:99px;padding:5px 11px;white-space:nowrap}
+.pill{font-size:11.5px;font-weight:700;color:var(--pd);background:var(--sy);border:1.5px solid #ffe08a;border-radius:99px;padding:5px 11px;white-space:nowrap;flex-shrink:0}
 .card{background:#fff;border:1.5px solid var(--ln);border-radius:22px;padding:16px;box-shadow:var(--sh);margin-bottom:13px}
-.st{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.st{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:8px}
 .stl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
-.n{width:23px;height:23px;border-radius:8px;background:var(--ps);color:var(--pd);font-size:12px;font-weight:800;display:grid;place-items:center}
-.tag0{font-size:11px;font-weight:600;color:var(--mut);background:#f7f2ed;padding:2px 8px;border-radius:99px}
+.n{width:23px;height:23px;border-radius:8px;background:var(--ps);color:var(--pd);font-size:12px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.tag0{font-size:11px;font-weight:600;color:var(--mut);background:#f7f2ed;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .gap{margin-top:15px}
-.drop{position:relative;border:2px dashed #ffb59e;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:96px;background:#fffaf7}
+.drop{position:relative;border:2px dashed #ffb59e;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:96px;background:#fffaf7;transition:.15s}
 .drop.has{border-style:solid;border-color:var(--p);background:var(--ps)}
 .d-ic{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 4px 10px rgba(255,107,74,.14);flex-shrink:0}
-.drop img{width:70px;height:70px;object-fit:cover;border-radius:12px;border:2px solid #fff}
+.drop img{width:70px;height:70px;object-fit:cover;border-radius:12px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .drop .ok{color:var(--m);font-weight:700;font-size:13.5px}
 .drop .h1{color:var(--ink);font-weight:700;font-size:13px;display:block}
 .drop .h2{color:var(--mut);font-size:11.5px;display:block;margin-top:2px}
-.rm{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:9px;border:1.5px solid var(--ln);background:#fff;font-weight:700;cursor:pointer}
-input[type=text],input[type=password],select,textarea{width:100%;font:inherit;font-size:14.5px;font-weight:500;padding:12px 13px;border:1.5px solid var(--ln);border-radius:13px;background:#fffdfb;color:var(--ink)}
+.rm{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:9px;border:1.5px solid var(--ln);background:#fff;font-weight:700;cursor:pointer;font-size:13px}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;font:inherit;font-size:15px;font-weight:500;padding:12px 13px;border:1.5px solid var(--ln);border-radius:13px;background:#fffdfb;color:var(--ink);-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237c6a5e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(255,107,74,.14)}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .cc{display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px;border:1.5px solid var(--ln);border-radius:14px;background:#fffdfb;cursor:pointer}
 .sw{width:100%;height:36px;border-radius:9px;border:1px solid rgba(0,0,0,.08);position:relative;overflow:hidden}
-.sw input{position:absolute;inset:-12px;width:150%;height:150%;border:0;cursor:pointer}
+.sw input{position:absolute;inset:-12px;width:150%;height:150%;border:0;cursor:pointer;padding:0}
 .cc span{font-size:11px;font-weight:700;color:var(--mut)}
 .pals{display:flex;gap:7px;overflow-x:auto;padding:9px 2px 2px;scrollbar-width:none}
 .pals::-webkit-scrollbar{display:none}
@@ -49,52 +52,63 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
 .op b{display:block;font-size:13px;font-weight:800}.op span{display:block;font-size:10.5px;color:var(--mut)}
 .op.on{border-color:var(--p);background:var(--ps);color:var(--pd)}.op.on span{color:var(--pd);font-weight:600}
 .crow{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.cp{border:1.5px solid var(--ln);background:#fffdfb;border-radius:12px;padding:9px 4px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.cp{border:1.5px solid var(--ln);background:#fffdfb;border-radius:12px;padding:9px 4px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;color:var(--ink)}
 .cp.on{background:var(--pg);color:#fff;border-color:transparent}
-.stgl{width:100%;display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--ln);border-radius:16px;padding:13px 15px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-.kb{font-size:11px;padding:3px 9px;border-radius:99px;background:#f3ece4;color:var(--mut)}.kb.rdy{background:var(--ms);color:var(--m)}
+.stgl{width:100%;display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--ln);border-radius:16px;padding:13px 15px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink);gap:8px}
+.kb{font-size:11px;padding:3px 9px;border-radius:99px;background:#f3ece4;color:var(--mut);white-space:nowrap}
+.kb.rdy{background:var(--ms);color:var(--m)}
 .set{display:none;margin-top:9px;padding:15px;border:1.5px solid var(--ln);border-radius:18px;background:#fff;box-shadow:var(--sh)}
 .set.open{display:block}
 .set label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 4px}.set label:first-child{margin-top:0}
 .set small{display:block;font-size:11.5px;color:var(--mut);margin-top:7px}
-.chk{display:flex!important;gap:7px;align-items:center;font-size:12px!important;cursor:pointer}
+.chk{display:flex!important;gap:7px;align-items:center;font-size:12px!important;cursor:pointer;margin-top:8px!important}
+.chk input{width:16px;height:16px;accent-color:var(--p)}
 .ph{font-size:12.5px;font-weight:800;margin-top:11px}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
-.chip{border:1.5px solid var(--ln);background:#fffdfb;border-radius:12px;padding:8px 9px;text-align:left;cursor:pointer;font:inherit}
+.chip{border:1.5px solid var(--ln);background:#fffdfb;border-radius:12px;padding:8px 9px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
 .chip b{display:block;font-size:12px}.chip span{display:block;font-size:10.5px;color:var(--mut);margin-top:2px}
 .chip.sel{border-color:var(--p);background:var(--ps)}.chip.free span{color:var(--m);font-weight:700}
 .rec{margin-top:8px;font-size:12px;background:var(--sy);border:1.5px solid #ffe08a;border-radius:11px;padding:8px 10px}
 .rec button{margin-top:5px;font-size:11px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:7px;padding:3px 9px;cursor:pointer}
-.mt{display:flex;gap:7px;margin-top:8px}.mt input{flex:1;padding:9px 11px;font-size:13px}.mt select{width:auto;padding:9px 7px;font-size:12.5px}
+.mt{display:flex;gap:7px;margin-top:8px}.mt input{flex:1;padding:9px 11px;font-size:13px}.mt select{width:auto;padding:9px 30px 9px 10px;font-size:12.5px}
 .mbox{border:1.5px solid var(--ln);border-radius:12px;background:#fffdfb;max-height:220px;overflow-y:auto;margin-top:8px}
-.mrow{padding:9px 11px;border-bottom:1px solid var(--ln);cursor:pointer}.mrow.sel{background:var(--ps);box-shadow:inset 4px 0 0 var(--p)}
-.mrow .t{display:flex;justify-content:space-between;gap:6px}.mrow b{font-size:12.5px}.mrow .id{font-size:10.5px;color:var(--mut);word-break:break-all}
+.mrow{padding:9px 11px;border-bottom:1px solid var(--ln);cursor:pointer}.mrow:last-child{border-bottom:0}
+.mrow.sel{background:var(--ps);box-shadow:inset 4px 0 0 var(--p)}
+.mrow .t{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}.mrow b{font-size:12.5px}.mrow .id{font-size:10.5px;color:var(--mut);word-break:break-all}
 .pb{font-size:10.5px;font-weight:700;border-radius:7px;padding:2px 7px;background:#f3ece4;white-space:nowrap}.pb.free{background:var(--ms);color:var(--m)}
-.msg{margin-top:11px;font-size:13px;font-weight:600;text-align:center;color:var(--mut)}
-.msg.err{color:#d93829;background:#fff0ee;padding:10px;border-radius:12px;border:1px solid #ffccc7}
+.msg{margin-top:11px;font-size:13px;font-weight:600;text-align:center;color:var(--mut);min-height:0}
+.msg.err{color:var(--rd);background:#fff0ee;padding:10px;border-radius:12px;border:1px solid #ffccc7}
 .msg.ok{color:#0f8a5f;background:var(--ms);padding:10px;border-radius:12px;border:1px solid #a7f3d0}
+.msg.warn{color:#a16207;background:#fef3c7;padding:10px;border-radius:12px;border:1px solid #fde68a}
 .pw{margin-top:8px;display:none}.pbar{height:8px;background:#f1e4d8;border-radius:99px;overflow:hidden}.pfill{height:100%;width:0%;background:var(--pg);transition:width .3s}
 .ptxt{font-size:12px;font-weight:700;color:var(--pd);text-align:center;margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
-.tile{position:relative;aspect-ratio:var(--ar,1);background:#fff;border:1.5px solid var(--ln);border-radius:13px;overflow:hidden;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--mut);text-align:center;padding:5px}
+.tile{position:relative;aspect-ratio:var(--ar,1);background:#fff;border:1.5px solid var(--ln);border-radius:13px;overflow:hidden;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--mut);text-align:center;padding:6px}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 .sp{width:22px;height:22px;border:3px solid #f5d8cc;border-top-color:var(--p);border-radius:50%;animation:spin .9s linear infinite;margin:0 auto 5px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bar{position:absolute;left:4px;right:4px;bottom:4px;display:flex;gap:4px;z-index:2}
-.bar button{flex:1;font-size:11px;font-weight:700;border:0;border-radius:7px;padding:5px 2px;background:rgba(255,255,255,.94);cursor:pointer}
-.tbar{display:flex;margin-top:11px}
+.bar button{flex:1;font-size:11px;font-weight:700;border:0;border-radius:7px;padding:5px 2px;background:rgba(255,255,255,.94);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tbar{display:flex;gap:8px;margin-top:11px}
 .bzip{flex:1;border:0;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-radius:14px;padding:13px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.bzip:disabled{opacity:.65}
+.bzip.sec{background:#fff;color:var(--pd);border:1.5px solid var(--p)}
 .sec{margin-top:18px}.sec h2{font-size:15px;font-weight:800;margin-bottom:7px}
 .pr{background:#fff;border:1.5px solid var(--ln);border-radius:14px;padding:11px;margin-top:8px;font-size:12.5px}
-.prh{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}.prh b{color:var(--pd)}
-.pr button{font:inherit;font-size:11px;font-weight:700;border:1.5px solid var(--ln);background:#fffaf7;border-radius:8px;padding:4px 9px;cursor:pointer}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(255,249,242,.92);backdrop-filter:blur(10px);border-top:1px solid var(--ln)}
-.din{max-width:500px;margin:0 auto}
-.bgo{width:100%;border:0;border-radius:15px;padding:14px;font:inherit;font-size:16px;font-weight:800;color:#fff;background:var(--pg);box-shadow:0 7px 18px -4px rgba(255,107,74,.5);cursor:pointer}
+.prh{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px}.prh b{color:var(--pd);font-size:12px}
+.pr button{font:inherit;font-size:11px;font-weight:700;border:1.5px solid var(--ln);background:#fffaf7;border-radius:8px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(255,249,242,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--ln)}
+.din{max-width:520px;margin:0 auto}
+.bgo{width:100%;border:0;border-radius:15px;padding:14px;font:inherit;font-size:16px;font-weight:800;color:#fff;background:var(--pg);box-shadow:0 7px 18px -4px rgba(255,107,74,.5);cursor:pointer;transition:.15s}
 .bgo:disabled{opacity:.65}
-.modal{position:fixed;inset:0;z-index:60;background:rgba(28,20,16,.82);display:none;place-items:center;padding:16px}.modal.open{display:grid}
-.mc{background:#fff;border-radius:20px;padding:11px;max-width:410px;width:100%}.mc img{width:100%;border-radius:13px;display:block}
-.ma{display:flex;gap:8px;margin-top:9px}.ma button{flex:1;padding:10px;border-radius:11px;border:1.5px solid var(--ln);background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.ma button.p{background:var(--pg);color:#fff;border:0}
+.bgo.cancel{background:linear-gradient(135deg,#d93829,#ef4444);box-shadow:0 7px 18px -4px rgba(217,56,41,.5)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(28,20,16,.86);display:none;place-items:center;padding:16px}.modal.open{display:grid}
+.mc{background:#fff;border-radius:20px;padding:11px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mc img{width:100%;border-radius:13px;display:block;max-height:72vh;object-fit:contain;background:#f7f2ed}
+.ma{display:flex;gap:8px;margin-top:9px}.ma button{flex:1;padding:11px;border-radius:11px;border:1.5px solid var(--ln);background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}.ma button.p{background:var(--pg);color:#fff;border:0}
+.tile-err{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--rd);font-weight:700;padding:2px}
+.tile-err button{font-size:10.5px;padding:4px 9px;border:1.5px solid var(--p);background:#fff;border-radius:7px;cursor:pointer;color:var(--pd);font-weight:700}
+@media (max-width:400px){body{padding:12px 12px calc(114px + env(safe-area-inset-bottom))}.card{padding:14px}.grid{gap:5px}}
 </style>
 </head>
 <body>
@@ -107,16 +121,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
   <section class="card">
     <div class="st"><div class="stl"><span class="n">1</span>Foto Produk Utama</div><span class="tag0">Wajib untuk AI</span></div>
     <label class="drop" id="drop">
-      <input type="file" id="file" accept="image/*" hidden>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
       <div class="d-ic" id="dIc">📸</div>
-      <div id="dCt"><span class="h1">Ketuk untuk pilih foto produk</span><span class="h2">Format JPG / PNG</span></div>
+      <div id="dCt"><span class="h1">Ketuk untuk pilih foto produk</span><span class="h2">JPG / PNG / WEBP · max 10 MB</span></div>
     </label>
     <div class="st gap"><div class="stl"><span class="n">2</span>Nama Brand / Usaha</div></div>
-    <input type="text" id="brand" value="Dapur Mama Bhoki" placeholder="Nama brand Anda">
+    <input type="text" id="brand" value="Dapur Mama Bhoki" placeholder="Nama brand Anda" maxlength="40">
     <div class="st gap"><div class="stl"><span class="n">3</span>Kategori Bisnis</div></div>
     <select id="cat">
-      <option value="food">Makanan · Kafe & Minuman</option>
-      <option value="food">Makanan · Katering & Kuliner</option>
+      <option value="food-cafe">Makanan · Kafe & Minuman</option>
+      <option value="food-catering">Makanan · Katering & Kuliner</option>
       <option value="fashion">Fashion & Aksesoris</option>
       <option value="beauty">Kecantikan & Skincare</option>
       <option value="service">Jasa Profesional</option>
@@ -130,9 +144,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
   <section class="card">
     <div class="st"><div class="stl"><span class="n">4</span>Palet Warna Brand</div><span class="tag0">Ketuk preset</span></div>
     <div class="cols">
-      <label class="cc"><div class="sw" id="sw1" style="background:#b84a27"><input type="color" id="c1" value="#b84a27"></div><span>Utama</span></label>
-      <label class="cc"><div class="sw" id="sw2" style="background:#fdf3e7"><input type="color" id="c2" value="#fdf3e7"></div><span>Latar</span></label>
-      <label class="cc"><div class="sw" id="sw3" style="background:#e09f3e"><input type="color" id="c3" value="#e09f3e"></div><span>Aksen</span></label>
+      <label class="cc"><div class="sw" id="sw1" style="background:#b84a27"><input type="color" id="c1" value="#b84a27" aria-label="Warna utama"></div><span>Utama</span></label>
+      <label class="cc"><div class="sw" id="sw2" style="background:#fdf3e7"><input type="color" id="c2" value="#fdf3e7" aria-label="Warna latar"></div><span>Latar</span></label>
+      <label class="cc"><div class="sw" id="sw3" style="background:#e09f3e"><input type="color" id="c3" value="#e09f3e" aria-label="Warna aksen"></div><span>Aksen</span></label>
     </div>
     <div class="pals" id="pals">
       <button type="button" class="pb0" data-c="#b84a27,#fdf3e7,#e09f3e"><span class="dots"><i style="background:#b84a27"></i><i style="background:#fdf3e7"></i><i style="background:#e09f3e"></i></span>Kuliner Hangat</button>
@@ -163,7 +177,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
     </div>
 
     <div class="st gap"><div class="stl"><span class="n">7</span>Info Singkat (Harga / WA)</div><span class="tag0">Opsional</span></div>
-    <textarea id="extra" rows="2" placeholder="mis. Mulai 15rb · WA 0878-7644-4013"></textarea>
+    <textarea id="extra" rows="2" placeholder="mis. Mulai 15rb · WA 0878-7644-4013" maxlength="120"></textarea>
   </section>
 
   <button type="button" class="stgl" id="tg">
@@ -174,143 +188,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
     <label>OpenRouter API Key (openrouter.ai/keys)</label>
     <input type="password" id="key" placeholder="sk-or-v1-..." autocomplete="off">
     <label class="chk"><input type="checkbox" id="rem"> Simpan key di browser ini</label>
-    <button type="button" id="clr" style="margin-top:5px;background:none;border:0;color:#d93829;font-size:12px;font-weight:700;cursor:pointer">Hapus key tersimpan</button>
+    <button type="button" id="clr" style="margin-top:5px;background:none;border:0;color:#d93829;font-size:12px;font-weight:700;cursor:pointer;padding:0">Hapus key tersimpan</button>
     <div class="ph">⚡ Model Cepat (Disarankan Gemini 3.1 untuk Teks Tajam)</div>
     <div class="chips" id="chips"></div>
+    <label class="chk"><input type="checkbox" id="useRef" checked> Gunakan hasil #1 sebagai acuan gaya untuk #2, #3, … (lebih konsisten)</label>
     <div class="ph">🔍 Semua Model Gambar</div>
     <div class="rec" id="rec">Memuat model…</div>
     <div class="mt"><input type="text" id="mq" placeholder="Cari model…"><select id="msort"><option value="price">Termurah</option><option value="name">A–Z</option></select></div>
-    <label class="chk"><input type="checkbox" id="onlyRef" checked> Hanya model terima foto</label>
-    <div class="mbox" id="mbox"></div>
-    <label>ID Model Terpilih</label>
-    <input type="text" id="model" value="google/gemini-3.1-flash-image-preview">
-    <small id="mcnt"></small>
-  </div>
-
-  <div class="msg" id="msg"></div>
-  <div class="pw" id="pw"><div class="pbar"><div class="pfill" id="pf"></div></div><div class="ptxt" id="prog"></div></div>
-  <div class="grid" id="grid" style="--ar:4/5"></div>
-  <div class="tbar" id="tbar" style="display:none"><button type="button" class="bzip" id="dlAll">📦 Unduh Semua (.ZIP)</button></div>
-  <div class="sec" id="prsec" style="display:none"><h2>📋 Prompt Siap Salin</h2><div id="prs"></div></div>
-</div>
-
-<div class="dock"><div class="din"><button type="button" class="bgo" id="go">⚡ Generate 9 Feed</button></div></div>
-
-<div class="modal" id="modal">
-  <div class="mc"><img id="mImg" src=""><div class="ma"><button type="button" id="mCls">Tutup</button><button type="button" class="p" id="mDl">⬇️ Simpan</button></div></div>
-</div>
-
-<script>
-const $=id=>document.getElementById(id),
-st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}},
-esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let photo=null,results=[],curPr=[],genId=0;
-
-const CAT_SCENE={
-  food:'Commercial food & culinary social media design. Place the exact food dish realistically onto a warm textured wooden or ceramic tabletop with natural morning sunlight, soft realistic contact shadows, subtle steam, and appetizing editorial magazine graphic framing.',
-  fashion:'High-end editorial fashion lookbook graphic. Studio softbox lighting, subtle architectural shadow backdrop, modern geometric border frames, stylish magazine typography.',
-  beauty:'Luxury skincare & beauty social media poster. Soft diffused studio glow, clean aesthetic podium, subtle botanical or water-droplet accents, sleek minimalist editorial composition.',
-  default:'Modern commercial advertising social media poster. Layered depth cards, subtle drop shadows, clean geometric accents, textured premium background, agency-grade graphic design.'
-};
-
-const CONCEPTS=[
-  ['Hero Produk','HERO POST: Bold top title "SPESIAL HARI INI", large appetizing hero shot of the product on a styled surface, clean brand signature pill at the bottom.'],
-  ['Promo Spesial','PROMO POST: Diagonal split-card layout with a vibrant circular sticker badge "PROMO SPESIAL", dynamic product framing, and bold bottom CTA button "PESAN SEKARANG".'],
-  ['3 Keunggulan','FEATURES POST: Split editorial layout — product featured on the left, 3 sleek rounded badge cards on the right reading "100% SEGAR", "PORSI MANTAP", "SIAP ANTAR".'],
-  ['Menu & Harga','MENU SHOWCASE POST: Framed magazine card layout highlighting the product with a clean price tag ribbon and neat info banner at the bottom.'],
-  ['Testimoni','TESTIMONIAL POST: Warm lifestyle background with the product in the foreground and a floating white review card with 5 golden stars and quote "ENAK & BIKIN NAGIH!".'],
-  ['Di Balik Layar','BEHIND THE SCENES POST: Warm atmospheric kitchen/craft close-up mood with soft bokeh, rustic props, and minimal storytelling badge "DIBUAT FRESH SETIAP HARI".'],
-  ['Cara Pesan','HOW TO ORDER POST: Clean modern infographic poster with the product at the center and 3 numbered step pills: "1. PILIH MENU", "2. CHAT WA", "3. DIANTAR".'],
-  ['Tips & Fakta','EDITORIAL TIP POST: Bold modern typography poster with a framed circular product inset and clean graphic dividers reading "SARAPAN SEHAT & BERGIZI".'],
-  ['Ajakan Order','CLOSING CTA POST: High-impact banner with bold he:rgba(28,20,16,.82);display:none;place-items:center;padding:16px}.modal.open{display:grid}
-.mc{background:#fff;border-radius:20px;padding:11px;max-width:410px;width:100%}.mc img{width:100%;border-radius:13px;display:block}
-.ma{display:flex;gap:8px;margin-top:9px}.ma button{flex:1;padding:10px;border-radius:11px;border:1.5px solid var(--ln);background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.ma button.p{background:var(--pg);color:#fff;border:0}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div class="b-box"><div class="logo">✨</div><div><h1>Feed Studio</h1><p>Konten IG konsisten sekali klik</p></div></div>
-    <span class="pill" id="pill">9 Feed</span>
-  </header>
-
-  <section class="card">
-    <div class="st"><div class="stl"><span class="n">1</span>Foto Produk Utama</div><span class="tag0">Wajib untuk AI</span></div>
-    <label class="drop" id="drop">
-      <input type="file" id="file" accept="image/*" hidden>
-      <div class="d-ic" id="dIc">📸</div>
-      <div id="dCt"><span class="h1">Ketuk untuk pilih foto produk</span><span class="h2">Format JPG / PNG</span></div>
-    </label>
-    <div class="st gap"><div class="stl"><span class="n">2</span>Nama Brand / Usaha</div></div>
-    <input type="text" id="brand" value="Dapur Mama Bhoki" placeholder="Nama brand Anda">
-    <div class="st gap"><div class="stl"><span class="n">3</span>Kategori Bisnis</div></div>
-    <select id="cat">
-      <option>Makanan · Kafe & Minuman</option>
-      <option>Makanan · Katering</option>
-      <option>Fashion & Aksesoris</option>
-      <option>Kecantikan & Skincare</option>
-      <option>Jasa Profesional</option>
-      <option>Properti</option>
-      <option>Edukasi & Kursus</option>
-      <option>Kesehatan & Kebugaran</option>
-      <option>Produk Digital</option>
-    </select>
-  </section>
-
-  <section class="card">
-    <div class="st"><div class="stl"><span class="n">4</span>Palet Warna Brand</div><span class="tag0">Ketuk preset</span></div>
-    <div class="cols">
-      <label class="cc"><div class="sw" id="sw1" style="background:#8a5a34"><input type="color" id="c1" value="#8a5a34"></div><span>Utama</span></label>
-      <label class="cc"><div class="sw" id="sw2" style="background:#f0e2c8"><input type="color" id="c2" value="#f0e2c8"></div><span>Latar</span></label>
-      <label class="cc"><div class="sw" id="sw3" style="background:#c0573f"><input type="color" id="c3" value="#c0573f"></div><span>Aksen</span></label>
-    </div>
-    <div class="pals" id="pals">
-      <button type="button" class="pb0" data-c="#8a5a34,#f0e2c8,#c0573f"><span class="dots"><i style="background:#8a5a34"></i><i style="background:#f0e2c8"></i><i style="background:#c0573f"></i></span>Kopi Hangat</button>
-      <button type="button" class="pb0" data-c="#ff6b4a,#fff8ee,#ffd166"><span class="dots"><i style="background:#ff6b4a"></i><i style="background:#fff8ee"></i><i style="background:#ffd166"></i></span>Ceria Segar</button>
-      <button type="button" class="pb0" data-c="#15803d,#f0fdf4,#f59e0b"><span class="dots"><i style="background:#15803d"></i><i style="background:#f0fdf4"></i><i style="background:#f59e0b"></i></span>Matcha</button>
-      <button type="button" class="pb0" data-c="#be185d,#fdf2f8,#f43f5e"><span class="dots"><i style="background:#be185d"></i><i style="background:#fdf2f8"></i><i style="background:#f43f5e"></i></span>Beauty</button>
-      <button type="button" class="pb0" data-c="#1d4ed8,#eff6ff,#38bdf8"><span class="dots"><i style="background:#1d4ed8"></i><i style="background:#eff6ff"></i><i style="background:#38bdf8"></i></span>Modern</button>
-    </div>
-
-    <div class="st gap"><div class="stl"><span class="n">5</span>Ukuran Desain</div></div>
-    <input type="hidden" id="ratio" value="1:1">
-    <div class="pgrid" id="rp">
-      <button type="button" class="op on" data-v="1:1"><b>1:1</b><span>Feed Kotak</span></button>
-      <button type="button" class="op" data-v="4:5"><b>4:5</b><span>Portrait</span></button>
-      <button type="button" class="op" data-v="9:16"><b>9:16</b><span>Story/Reels</span></button>
-      <button type="button" class="op" data-v="3:4"><b>3:4</b><span>Poster</span></button>
-      <button type="button" class="op" data-v="16:9"><b>16:9</b><span>Banner</span></button>
-    </div>
-
-    <div class="st gap"><div class="stl"><span class="n">6</span>Jumlah Postingan</div></div>
-    <input type="hidden" id="count" value="9">
-    <div class="crow" id="cp">
-      <button type="button" class="cp" data-v="1">1</button>
-      <button type="button" class="cp" data-v="3">3</button>
-      <button type="button" class="cp" data-v="6">6</button>
-      <button type="button" class="cp on" data-v="9">9</button>
-      <button type="button" class="cp" data-v="12">12</button>
-    </div>
-
-    <div class="st gap"><div class="stl"><span class="n">7</span>Info Promo / Kontak</div><span class="tag0">Opsional</span></div>
-    <textarea id="extra" rows="2" placeholder="mis. mulai 15rb, pesan H-1, WA 08xx"></textarea>
-  </section>
-
-  <button type="button" class="stgl" id="tg">
-    <span>⚙️ Pengaturan API & Model AI</span>
-    <span class="kb" id="kb">Mode Prompt Gratis</span>
-  </button>
-  <div class="set" id="set">
-    <label>OpenRouter API Key (openrouter.ai/keys)</label>
-    <input type="password" id="key" placeholder="sk-or-v1-..." autocomplete="off">
-    <label class="chk"><input type="checkbox" id="rem"> Simpan key di browser ini</label>
-    <button type="button" id="clr" style="margin-top:5px;background:none;border:0;color:#d93829;font-size:12px;font-weight:700;cursor:pointer">Hapus key tersimpan</button>
-    <div class="ph">⚡ Model Cepat</div>
-    <div class="chips" id="chips"></div>
-    <div class="ph">🔍 Semua Model Gambar</div>
-    <div class="rec" id="rec">Memuat model…</div>
-    <div class="mt"><input type="text" id="mq" placeholder="Cari model…"><select id="msort"><option value="price">Termurah</option><option value="name">A–Z</option></select></div>
-    <label class="chk"><input type="checkbox" id="onlyRef" checked> Hanya model terima foto</label>
+    <label class="chk"><input type="checkbox" id="onlyRef" checked> Hanya model yang menerima foto</label>
     <div class="mbox" id="mbox"></div>
     <label>ID Model Terpilih</label>
     <input type="text" id="model" value="google/gemini-2.5-flash-image">
@@ -319,46 +204,85 @@ const CONCEPTS=[
 
   <div class="msg" id="msg"></div>
   <div class="pw" id="pw"><div class="pbar"><div class="pfill" id="pf"></div></div><div class="ptxt" id="prog"></div></div>
-  <div class="grid" id="grid"></div>
-  <div class="tbar" id="tbar" style="display:none"><button type="button" class="bzip" id="dlAll">📦 Unduh Semua (.ZIP)</button></div>
+  <div class="grid" id="grid" style="--ar:4/5"></div>
+  <div class="tbar" id="tbar" style="display:none">
+    <button type="button" class="bzip" id="dlAll">📦 Unduh Semua (.ZIP)</button>
+    <button type="button" class="bzip sec" id="retryFail" style="display:none">🔄 Ulangi Gagal</button>
+  </div>
   <div class="sec" id="prsec" style="display:none"><h2>📋 Prompt Siap Salin</h2><div id="prs"></div></div>
 </div>
 
 <div class="dock"><div class="din"><button type="button" class="bgo" id="go">⚡ Generate 9 Feed</button></div></div>
 
 <div class="modal" id="modal">
-  <div class="mc"><img id="mImg" src=""><div class="ma"><button type="button" id="mCls">Tutup</button><button type="button" class="p" id="mDl">⬇️ Simpan</button></div></div>
+  <div class="mc"><img id="mImg" src="" alt="Hasil"><div class="ma"><button type="button" id="mCls">Tutup</button><button type="button" class="p" id="mDl">⬇️ Simpan</button></div></div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id),
 st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}},
-esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let photo=null,results=[],curPr=[],genId=0;
+esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let photo=null,results=[],curPr=[],genId=0,currentKey='',currentMod='',currentRat='4:5',currentlyGenerating=false,currentAbort=null;
+const unsupportedConfigModels=new Set();
+
+const CAT_SCENE={
+  'food-cafe':'Warm cafe editorial mood. Place the exact beverage/drink product realistically on a textured wooden cafe table with natural window light, ceramic props, subtle steam or condensation, and modern magazine graphic framing.',
+  'food-catering':'Commercial culinary photography mood. Place the exact dish realistically on an elegant ceramic plate with natural morning sunlight, fresh ingredient garnishes, soft contact shadows, and appetizing editorial magazine graphic framing.',
+  'fashion':'High-end editorial fashion lookbook graphic. Studio softbox lighting, subtle architectural shadow backdrop, modern geometric border frames, stylish magazine typography.',
+  'beauty':'Luxury skincare & beauty social media poster. Soft diffused studio glow, clean aesthetic podium, subtle botanical or water-droplet accents, sleek minimalist editorial composition.',
+  'service':'Modern professional service poster. Clean geometric layout with subtle blue-tone gradient, floating UI cards, crisp iconography, agency-grade framing.',
+  'property':'Luxury real estate poster. Architectural composition with soft golden hour light, elegant serif accents, floating info card overlays.',
+  'edu':'Modern education poster. Clean study-desk context, playful yet professional layout, floating icons, high-contrast readable typography.',
+  'health':'Health & wellness poster. Fresh natural backdrop with botanical accents, dynamic diagonal frames, energetic yet clean typography.',
+  'digital':'Modern digital product poster. Sleek dark gradient with neon accent glow, floating device mockups, tech-forward composition.',
+  'default':'Modern commercial advertising social media poster. Layered depth cards, subtle drop shadows, clean geometric accents, textured premium background, agency-grade graphic design.'
+};
 
 const CONCEPTS=[
-['Hero Produk','Hero post: produk besar di tengah, headline kuat, nama brand jelas.'],
-['Promo Spesial','Promo post: badge promo menonjol, produk utama, tombol ajakan beli.'],
-['3 Keunggulan','Post keunggulan: 3 poin keunggulan dengan ikon rapi di samping produk.'],
-['Katalog','Post katalog: tampilkan 3-4 varian produk dalam grid rapi berlabel singkat.'],
-['Testimoni','Post testimoni: kutipan pelanggan dengan bintang 5 dan foto produk.'],
-['Di Balik Layar','Post behind the scenes: suasana pembuatan produk yang hangat dan autentik.'],
-['Cara Pesan','Post cara pesan: 3 langkah bernomor (pilih, pesan, terima) bersih.'],
-['Tips Edukasi','Post edukasi: satu tips/fakta menarik relevan dengan tipografi besar.'],
-['Ajakan Akhir','Post penutup: ajakan pesan sekarang yang kuat, nama brand & area kontak.'],
-['Detail Produk','Post close-up detail: menonjolkan tekstur dan kualitas bahan produk.'],
-['Paket Bundling','Post paket bundling: beberapa produk dalam satu penawaran hemat.'],
-['Terima Kasih','Post apresiasi pelanggan: ucapan terima kasih hangat dengan elemen brand sama.']
+  ['Hero Produk','HERO POST: Bold top title "SPESIAL HARI INI", large appetizing hero shot of the product on a styled surface, clean brand signature pill at the bottom.'],
+  ['Promo Spesial','PROMO POST: Diagonal split-card layout with a vibrant circular sticker badge "PROMO SPESIAL", dynamic product framing, and bold bottom CTA button "PESAN SEKARANG".'],
+  ['3 Keunggulan','FEATURES POST: Split editorial layout — product featured on the left, 3 sleek rounded badge cards on the right with short benefit statements (use contextually appropriate short Indonesian phrases like "100% SEGAR", "PORSI MANTAP", "SIAP ANTAR").'],
+  ['Menu & Harga','MENU SHOWCASE POST: Framed magazine card layout highlighting the product with a clean price tag ribbon and neat info banner at the bottom.'],
+  ['Testimoni','TESTIMONIAL POST: Warm lifestyle background with the product in the foreground and a floating white review card with 5 golden stars and a short Indonesian quote like "ENAK & BIKIN NAGIH!".'],
+  ['Di Balik Layar','BEHIND THE SCENES POST: Warm atmospheric craft close-up mood with soft bokeh, rustic props, and minimal storytelling badge "DIBUAT FRESH SETIAP HARI".'],
+  ['Cara Pesan','HOW TO ORDER POST: Clean modern infographic poster with the product at the center and 3 numbered step pills like "1. PILIH MENU", "2. CHAT WA", "3. DIANTAR".'],
+  ['Tips & Fakta','EDITORIAL TIP POST: Bold modern typography poster with a framed circular product inset and clean graphic dividers featuring a short relevant Indonesian tip headline.'],
+  ['Ajakan Order','CLOSING CTA POST: High-impact banner with bold header "YUK ORDER SEKARANG", rich layered background shapes, and clear contact card at the bottom.'],
+  ['Close-Up Detail','MACRO DETAIL POST: Dramatic close-up angle highlighting the rich texture and quality of the product with a sleek minimal tag "KUALITAS TERBAIK".'],
+  ['Paket Hemat','BUNDLE OFFER POST: Festive sunburst & layered card framing around the product with a prominent ribbon badge "PAKET HEMAT".'],
+  ['Terima Kasih','APPRECIATION POST: Warm aesthetic thank-you card layout with soft decorative borders, framed product shot, and headline "TERIMA KASIH PELANGGAN SETIA".']
 ];
 
+function hasPriceLike(text){
+  return /\d{2,}[.,]?\d*\s*(rb|ribu|k|jt|juta)?/i.test(text||'') && /(rp|rp\.|idr|k|rb|ribu|jt|juta|\d)/i.test(text||'');
+}
+
 function buildPrompts(){
-  const n=+$('count').value||9,r=$('ratio').value,b=$('brand').value.trim()||'Brand',c=$('cat').value,cols=[$('c1').value,$('c2').value,$('c3').value],ex=$('extra').value.trim();
-  const base=`Buat satu desain postingan Instagram feed (rasio ${r}) untuk brand "${b}" (${c}). Gunakan produk pada foto produk tanpa mengubah wujudnya. Jika ada 2 gambar referensi: PERTAMA acuan gaya visual (layout, palet, font); KEDUA produk asli. Palet wajib: utama ${cols[0]}, latar ${cols[1]}, aksen ${cols[2]}. Desain ceria, modern, ${n>1?`konsisten dengan ${n-1} feed lain. `:''}Teks Bahasa Indonesia ejaan benar, singkat, mudah dibaca. Jangan tambah logo palsu.`+(ex?` Info: ${ex}.`:'');
-  return CONCEPTS.slice(0,n).map(([t,d])=>({t,p:base+' Konsep: '+d}));
+  const n=+$('count').value||9, r=$('ratio').value,
+    b=($('brand').value.trim()||'Brand').slice(0,40),
+    catKey=$('cat').value,
+    cols=[$('c1').value,$('c2').value,$('c3').value],
+    ex=($('extra').value.trim()||'').slice(0,120);
+  const scene=CAT_SCENE[catKey]||CAT_SCENE.default;
+  const infoBlock = ex
+    ? `INFO SECTION (use verbatim, do not modify): "${ex}". If it contains a price or phone number, render it exactly. If not, do NOT invent any price or phone number — instead display "TANYA HARGA" or omit the price entirely.`
+    : `No price or contact info was provided. Do NOT invent any price, phone number, or WhatsApp link. If the layout requires a price area, display "TANYA HARGA" instead.`;
+
+  const styleDNA =
+    `Create a cohesive, agency-grade Instagram graphic design (${r} aspect ratio) for brand "${b}". `+
+    `CRITICAL PRODUCT RULE: Keep the exact product from the uploaded reference photo intact — do not alter its appearance, ingredients, color, or shape. Reposition and restyle the environment around it, never the product itself. `+
+    `VISUAL ENVIRONMENT & COMPOSITION: ${scene} Never leave the background as a plain flat solid color; always include rich depth, surface texture, soft shadows, and modern graphic layout elements (badges, frames, cards, or subtle gradients). `+
+    `STRICT BRAND PALETTE: Primary ${cols[0]}, background/surface tone ${cols[1]}, accent highlights ${cols[2]}. `+
+    `STRICT TYPOGRAPHY & SPELLING RULE: All Indonesian text inside quotes MUST be rendered with clean modern bold sans-serif fonts and be spelled 100% correctly — double-check every single letter before rendering (watch out for letter pairs like l/I, rn/m, O/0, S/5). If unsure about a word, use a simpler synonym. Do NOT generate gibberish text, lorem-ipsum, or random alphabets. Include the brand name "${b}" clearly in every design. `+
+    infoBlock;
+
+  return CONCEPTS.slice(0,n).map(([t,d])=>({t,p:`${styleDNA} LAYOUT CONCEPT (${t}): ${d}`}));
 }
 
 document.querySelectorAll('#cp .cp').forEach(b=>b.onclick=()=>{
-  const v=b.dataset.v;$('count').value=v;$('pill').textContent=v+' Feed';$('go').textContent=`⚡ Generate ${v} Feed`;
+  const v=b.dataset.v;$('count').value=v;$('pill').textContent=v+' Feed';
+  if(!currentlyGenerating)$('go').textContent=`⚡ Generate ${v} Feed`;
   document.querySelectorAll('#cp .cp').forEach(x=>x.classList.toggle('on',x===b));
 });
 document.querySelectorAll('#rp .op').forEach(b=>b.onclick=()=>{
@@ -367,22 +291,60 @@ document.querySelectorAll('#rp .op').forEach(b=>b.onclick=()=>{
 });
 ['1','2','3'].forEach(i=>$('c'+i).oninput=e=>$('sw'+i).style.background=e.target.value);
 document.querySelectorAll('#pals .pb0').forEach(b=>b.onclick=()=>{
-  const[a,d,e]=b.dataset.c.split(',');$('c1').value=a;$('sw1').style.background=a;$('c2').value=d;$('sw2').style.background=d;$('c3').value=e;$('sw3').style.background=e;
+  const[a,d,e]=b.dataset.c.split(',');
+  $('c1').value=a;$('sw1').style.background=a;
+  $('c2').value=d;$('sw2').style.background=d;
+  $('c3').value=e;$('sw3').style.background=e;
 });
 
-function handleFile(f){
-  if(!f||!f.type.startsWith('image/'))return;
+function resizeImage(dataUrl,max=1400){
+  return new Promise((resolve)=>{
+    const img=new Image();
+    img.onload=()=>{
+      let{w:width,h:height}=img;
+      const ratio=Math.min(max/width,max/height,1);
+      const w=Math.round(width*ratio),h=Math.round(height*ratio);
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      resolve(c.toDataURL('image/jpeg',0.85));
+    };
+    img.onerror=()=>resolve(dataUrl);
+    img.src=dataUrl;
+  });
+}
+
+async function handleFile(f){
+  if(!f)return;
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type)){
+    $('msg').className='msg err';$('msg').textContent='Format tidak didukung. Gunakan JPG, PNG, atau WEBP.';
+    return;
+  }
+  if(f.size>10*1024*1024){
+    $('msg').className='msg err';$('msg').textContent='Foto terlalu besar. Maksimal 10 MB.';
+    return;
+  }
+  $('msg').className='msg';$('msg').textContent='';
   const rd=new FileReader();
-  rd.onload=e=>{
-    photo={dataUrl:e.target.result};$('drop').classList.add('has');$('dIc').style.display='none';
-    $('dCt').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><img src="${photo.dataUrl}"><div><div class="ok">✓ Foto siap!</div><span class="h2">${esc(f.name.slice(0,22))}</span></div></div><button type="button" class="rm" id="rmP">✕</button>`;
-    $('rmP').onclick=ev=>{ev.preventDefault();ev.stopPropagation();photo=null;$('file').value='';$('drop').classList.remove('has');$('dIc').style.display='grid';$('dCt').innerHTML='<span class="h1">Ketuk untuk pilih foto produk</span><span class="h2">Format JPG / PNG</span>'};
+  rd.onload=async e=>{
+    const resized=await resizeImage(e.target.result);
+    photo={dataUrl:resized};
+    $('drop').classList.add('has');$('dIc').style.display='none';
+    $('dCt').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><img src="${photo.dataUrl}" alt="Preview"><div><div class="ok">✓ Foto siap!</div><span class="h2">${esc(f.name.slice(0,24))}</span></div></div><button type="button" class="rm" id="rmP" aria-label="Hapus foto">✕</button>`;
+    $('rmP').onclick=ev=>{
+      ev.preventDefault();ev.stopPropagation();
+      photo=null;$('file').value='';$('drop').classList.remove('has');$('dIc').style.display='grid';
+      $('dCt').innerHTML='<span class="h1">Ketuk untuk pilih foto produk</span><span class="h2">JPG / PNG / WEBP · max 10 MB</span>';
+    };
   };
   rd.readAsDataURL(f);
 }
 $('file').onchange=e=>handleFile(e.target.files[0]);
 
-function rBadge(){const ok=$('key').value.trim().length>10;$('kb').textContent=ok?'🔑 API Key Siap':'Mode Prompt Gratis';$('kb').classList.toggle('rdy',ok)}
+function rBadge(){
+  const ok=$('key').value.trim().length>10;
+  $('kb').textContent=ok?'🔑 API Key Siap':'Mode Prompt Gratis';
+  $('kb').classList.toggle('rdy',ok);
+}
 if(st.get('fs_k')){$('key').value=st.get('fs_k');$('rem').checked=true}
 if(st.get('fs_m'))$('model').value=st.get('fs_m');
 rBadge();
@@ -393,95 +355,355 @@ $('tg').onclick=()=>$('set').classList.toggle('open');
 
 let LIST=[{id:'google/gemini-2.5-flash-image',name:'Google: Gemini 2.5 Flash Image',inp:['text','image'],price:null,tok:'$0.30/M in'}];
 const PRESETS=[
-['Gemini 2.5 Flash','$0.30/M · Teks Rapi','google/gemini-2.5-flash-image'],
-['Gemini 3.1 Flash','$0.50/M · Tajam','google/gemini-3.1-flash-image-preview'],
+['Gemini 2.5 Flash','$0.30/M · Hemat & Cepat','google/gemini-2.5-flash-image'],
+['Gemini 3 Pro Image','Tajam · Cek harga','google/gemini-3-pro-image-preview'],
 ['FLUX.2 Klein 4B','$0.014/MP · Cepat','black-forest-labs/flux.2-klein-4b'],
 ['Recraft V4.1 (Free)','GRATIS · Cek kuota','recraft/recraft-v4.1-flash:free']
 ];
-const fmt=n=>n<.01?n.toFixed(4).replace(/0+$/,''):n.toFixed(3).replace(/0+$/,'');
+const fmt=n=>n<.01?Number(n).toFixed(4).replace(/0+$/,''):Number(n).toFixed(3).replace(/0+$/,'');
 function choose(id){$('model').value=id;st.set('fs_m',id);renderM()}
 function renderM(){
   const cur=$('model').value.trim();
-  $('chips').innerHTML=PRESETS.map(p=>`<button type="button" class="chip${p[2]===cur?' sel':''}${p[1].includes('GRATIS')?' free':''}" data-id="${p[2]}"><b>${p[0]}</b><span>${p[1]}</span></button>`).join('');
+  $('chips').innerHTML=PRESETS.map(p=>`<button type="button" class="chip${p[2]===cur?' sel':''}${p[1].includes('GRATIS')?' free':''}" data-id="${esc(p[2])}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></button>`).join('');
   $('chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>choose(c.dataset.id));
   const q=$('mq').value.trim().toLowerCase(),only=$('onlyRef').checked;
-  let arr=LIST.filter(m=>(!only||m.inp.includes('image'))&&(!q||(m.name+m.id).toLowerCase().includes(q)));
+  let arr=LIST.filter(m=>(!only||(m.inp||[]).includes('image'))&&(!q||(m.name+m.id).toLowerCase().includes(q)));
   if($('msort').value==='price')arr.sort((a,b)=>(a.price??1e9)-(b.price??1e9));
+  else arr.sort((a,b)=>a.name.localeCompare(b.name));
   const best=arr.find(m=>m.price>0);
   $('rec').innerHTML=best?`Termurah: <b>${esc(best.name)}</b> ($${fmt(best.price)}) <button type="button" id="pb">Pilih</button>`:'Pilih model di bawah:';
   if(best)$('pb').onclick=()=>choose(best.id);
-  $('mbox').innerHTML=arr.map(m=>{
+  $('mbox').innerHTML=arr.slice(0,200).map(m=>{
     const pt=m.price!=null?(m.price===0?'GRATIS':'$'+fmt(m.price)):(m.tok||'token');
-    return`<div class="mrow${m.id===cur?' sel':''}" data-id="${esc(m.id)}"><div class="t"><b>${esc(m.name)}</b><span class="pb${m.price===0?' free':''}">${pt}</span></div><div class="id">${esc(m.id)}</div></div>`;
-  }).join('')||'<div class="mrow">Tidak cocok</div>';
+    return`<div class="mrow${m.id===cur?' sel':''}" data-id="${esc(m.id)}"><div class="t"><b>${esc(m.name)}</b><span class="pb${m.price===0?' free':''}">${esc(pt)}</span></div><div class="id">${esc(m.id)}</div></div>`;
+  }).join('')||'<div class="mrow">Tidak ada model cocok</div>';
   $('mbox').querySelectorAll('.mrow[data-id]').forEach(r=>r.onclick=()=>choose(r.dataset.id));
   $('mcnt').textContent=`${arr.length} model ditampilkan.`;
 }
-(async()=>{try{const r=await(await fetch('https://openrouter.ai/api/v1/models')).json();const im=(r.data||[]).filter(m=>(m.architecture?.output_modalities||[]).includes('image'));if(im.length)LIST=im.map(m=>({id:m.id,name:m.name||m.id,inp:m.architecture?.input_modalities||['text'],price:m.pricing?.image!=null?parseFloat(m.pricing.image):null,tok:m.pricing?.prompt?`$${fmt(parseFloat(m.pricing.prompt)*1e6)}/M`:null}))}catch(e){}renderM()})();
+(async()=>{
+  try{
+    const r=await(await fetch('https://openrouter.ai/api/v1/models')).json();
+    const im=(r.data||[]).filter(m=>(m.architecture?.output_modalities||[]).includes('image'));
+    if(im.length)LIST=im.map(m=>({
+      id:m.id,name:m.name||m.id,
+      inp:m.architecture?.input_modalities||['text'],
+      price:m.pricing?.image!=null?parseFloat(m.pricing.image):null,
+      tok:m.pricing?.prompt?`$${fmt(parseFloat(m.pricing.prompt)*1e6)}/M`:null
+    }));
+  }catch(e){}
+  renderM();
+})();
 $('mq').oninput=renderM;$('msort').onchange=renderM;$('onlyRef').onchange=renderM;
 
 function renderPr(prs){
   $('prsec').style.display='block';
   $('prs').innerHTML=prs.map((x,i)=>`<div class="pr"><div class="prh"><b>#${i+1} · ${esc(x.t)}</b><button type="button" data-i="${i}">📋 Salin</button></div><div>${esc(x.p)}</div></div>`).join('');
-  $('prs').querySelectorAll('button').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(prs[+b.dataset.i].p);b.textContent='✓ Tersalin';setTimeout(()=>b.textContent='📋 Salin',1500)});
+  $('prs').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const txt=prs[+b.dataset.i].p;
+    if(navigator.clipboard?.writeText){
+      navigator.clipboard.writeText(txt).then(()=>{b.textContent='✓ Tersalin';setTimeout(()=>b.textContent='📋 Salin',1500)});
+    }else{
+      const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();
+      b.textContent='✓ Tersalin';setTimeout(()=>b.textContent='📋 Salin',1500);
+    }
+  });
 }
 
 async function urlToBlob(u){
-  if(u.startsWith('data:')){const[h,b]=u.split(','),m=(h.match(/:(.*?);/)||[])[1]||'image/png',bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m})}
+  if(u.startsWith('data:')){
+    const[h,b]=u.split(','),m=(h.match(/:(.*?);/)||[])[1]||'image/png',
+      bin=atob(b),a=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+    return new Blob([a],{type:m});
+  }
   return await(await fetch(u)).blob();
 }
-function dlBlob(b,fn){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-async function dlOne(u,fn){try{dlBlob(await urlToBlob(u),fn+'.png')}catch(e){const a=document.createElement('a');a.href=u;a.download=fn+'.png';a.target='_blank';a.click()}}
+function dlBlob(b,fn){
+  const u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+async function dlOne(u,fn){
+  try{dlBlob(await urlToBlob(u),fn+'.png')}
+  catch(e){
+    const a=document.createElement('a');a.href=u;a.download=fn+'.png';a.target='_blank';a.rel='noopener';a.click();
+  }
+}
 
-async function genOne(pObj,ref,key,mod,rat){
-  const ct=[{type:'text',text:pObj.p}];
-  if(ref&&photo?.dataUrl){ct.push({type:'image_url',image_url:{url:ref}},{type:'image_url',image_url:{url:photo.dataUrl}})}
-  else if(photo?.dataUrl)ct.push({type:'image_url',image_url:{url:photo.dataUrl}});
-  const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':location.href,'X-Title':'Feed Studio'},body:JSON.stringify({model:mod,messages:[{role:'user',content:ct}],modalities:['image','text'],image_config:{aspect_ratio:rat}})});
-  const d=await r.json();if(!r.ok)throw new Error(d?.error?.message||'HTTP '+r.status);
+function extractImageUrl(d){
   const m=d?.choices?.[0]?.message;
-  const u=m?.images?.[0]?.image_url?.url||(Array.isArray(m?.content)?m.content.find(c=>c.type==='image_url')?.image_url?.url:null)||(typeof m?.content==='string'?(m.content.match(/(data:image\/[^"'\s)]+|https?:\/\/[^"'\s)]+\.(?:png|jpg|webp))/i)||[])[1]:null);
-  if(!u)throw new Error('Tidak ada gambar');return u;
+  if(!m)return null;
+  if(Array.isArray(m.images)&&m.images[0]?.image_url?.url)return m.images[0].image_url.url;
+  if(Array.isArray(m.content)){
+    const img=m.content.find(c=>c.type==='image_url'||c.type==='image');
+    if(img?.image_url?.url)return img.image_url.url;
+    if(img?.url)return img.url;
+  }
+  if(typeof m.content==='string'){
+    const r=m.content.match(/(data:image\/[a-zA-Z+]+;base64,[A-Za-z0-9+/=]+|https?:\/\/[^\s"'<>)]+\.(?:png|jpg|jpeg|webp)(?:\?[^\s"'<>)]*)?)/i);
+    if(r)return r[0];
+  }
+  return null;
 }
 
-function setDone(i,u,t,prs,key,mod,rat){
-  results[i]=u;const tile=$('grid').children[i],fn=`${String(i+1).padStart(2,'0')}-${t.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`;
-  tile.innerHTML=`<img src="${u}"><div class="bar"><button type="button" class="d">⬇️</button><button type="button" class="r">🔄</button></div>`;
-  tile.querySelector('img').onclick=()=>{$('mImg').src=u;$('modal').classList.add('open');$('mDl').onclick=()=>dlOne(u,fn)};
-  tile.querySelector('.d').onclick=()=>dlOne(u,fn);
-  tile.querySelector('.r').onclick=async()=>{tile.innerHTML='<div><div class="sp"></div>Ulang…</div>';try{setDone(i,await genOne(prs[i],i>0?results[0]:null,key,mod,rat),t,prs,key,mod,rat)}catch(e){tile.innerHTML='Gagal'}};
+async function genOne(pObj,refUrl){
+  const key=currentKey,mod=currentMod,rat=currentRat;
+  const ct=[{type:'text',text:pObj.p}];
+  if(photo?.dataUrl)ct.push({type:'image_url',image_url:{url:photo.dataUrl}});
+  if(refUrl&&refUrl!==photo?.dataUrl)ct.push({type:'image_url',image_url:{url:refUrl}});
+
+  const body={model:mod,messages:[{role:'user',content:ct}],modalities:['image','text']};
+  if(!unsupportedConfigModels.has(mod))body.image_config={aspect_ratio:rat};
+
+  const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{
+    method:'POST',
+    headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':location.href,'X-Title':'Feed Studio'},
+    body:JSON.stringify(body),
+    signal:currentAbort?.signal
+  });
+  const d=await r.json().catch(()=>({}));
+
+  if(!r.ok){
+    const errMsg=d?.error?.message||('HTTP '+r.status);
+    if(!unsupportedConfigModels.has(mod)&&/image_config|aspect.?ratio|unsupported|unknown|invalid/i.test(errMsg)){
+      unsupportedConfigModels.add(mod);
+      return genOne(pObj,refUrl);
+    }
+    throw new Error(errMsg);
+  }
+  const u=extractImageUrl(d);
+  if(!u)throw new Error('Model tidak mengembalikan gambar. Coba model lain.');
+  return u;
 }
+
+function tileError(i,msg){
+  const tile=$('grid').children[i];
+  if(!tile)return;
+  const gid=genId;
+  tile.innerHTML=`<div class="tile-err"><span>⚠ Gagal</span><button type="button">Coba Lagi</button></div>`;
+  tile.querySelector('button').onclick=async()=>{
+    if(gid!==genId)return;
+    tile.innerHTML='<div><div class="sp"></div>Ulang…</div>';
+    try{
+      const ref=($('useRef').checked&&results[0])?results[0]:null;
+      const u=await genOne(curPr[i],ref);
+      if(gid!==genId)return;
+      setDone(i,u,curPr[i].t);
+      updateFailBtn();
+    }catch(e){
+      if(e.name==='AbortError')return;
+      if(gid!==genId)return;
+      tileError(i,e.message||'Gagal');
+    }
+  };
+  tile.title=msg||'Gagal';
+}
+
+function setDone(i,u,t){
+  results[i]=u;
+  const tile=$('grid').children[i];
+  if(!tile)return;
+  const fn=`${String(i+1).padStart(2,'0')}-${t.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'feed'}`;
+  tile.innerHTML=`<img src="${u}" alt="${esc(t)}"><div class="bar"><button type="button" class="d" aria-label="Unduh">⬇️</button><button type="button" class="r" aria-label="Ulang">🔄</button></div>`;
+  tile.querySelector('img').onclick=()=>{
+    $('mImg').src=u;$('modal').classList.add('open');
+    $('mDl').onclick=()=>dlOne(u,fn);
+  };
+  tile.querySelector('.d').onclick=()=>dlOne(u,fn);
+  tile.querySelector('.r').onclick=async()=>{
+    const gid=genId;
+    tile.innerHTML='<div><div class="sp"></div>Ulang…</div>';
+    try{
+      const ref=($('useRef').checked&&results[0])?results[0]:null;
+      const nu=await genOne(curPr[i],ref);
+      if(gid!==genId)return;
+      setDone(i,nu,t);
+      updateFailBtn();
+    }catch(e){
+      if(e.name==='AbortError')return;
+      if(gid!==genId)return;
+      tileError(i,e.message||'Gagal');
+    }
+  };
+}
+
+function updateFailBtn(){
+  const fails=results.map((u,i)=>({u,i})).filter(x=>!x.u).length;
+  $('retryFail').style.display=fails>0?'inline-block':'none';
+  $('retryFail').textContent=`🔄 Ulangi Gagal (${fails})`;
+}
+
+function updateProgress(done){
+  const total=curPr.length;
+  const ok=results.filter(Boolean).length;
+  const fail=done-ok;
+  $('pf').style.width=`${Math.round((done/total)*100)}%`;
+  $('prog').textContent=`${done} / ${total} selesai${fail>0?` · ${fail} gagal`:''}`;
+}
+
 $('mCls').onclick=()=>$('modal').classList.remove('open');
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('open')});
+
+function setGenerating(on){
+  currentlyGenerating=on;
+  const btn=$('go');
+  if(on){
+    btn.classList.add('cancel');
+    btn.textContent='⏹ Hentikan';
+    btn.disabled=false;
+  }else{
+    btn.classList.remove('cancel');
+    btn.textContent=`⚡ Generate ${$('count').value} Feed`;
+    btn.disabled=false;
+  }
+}
+
+function cancelGeneration(){
+  genId++;
+  if(currentAbort){try{currentAbort.abort()}catch(e){}}
+  setGenerating(false);
+  $('pw').style.display='none';
+  $('msg').className='msg warn';
+  $('msg').textContent='⏹ Dibatalkan. Hasil yang sudah jadi tetap bisa diunduh.';
+  Array.from($('grid').children).forEach((tile,i)=>{
+    if(!results[i]&&!tile.querySelector('img')){
+      tile.innerHTML='<div style="color:#999">Dibatalkan</div>';
+    }
+  });
+  updateFailBtn();
+  if(results.some(Boolean))$('tbar').style.display='flex';
+}
 
 $('go').onclick=async()=>{
-  const prs=buildPrompts();curPr=prs;const key=$('key').value.trim(),mod=$('model').value.trim()||'google/gemini-2.5-flash-image',rat=$('ratio').value;
-  renderPr(prs);$('msg').className='msg';$('msg').textContent='';
-  if(!key){$('msg').className='msg ok';$('msg').textContent=`✨ ${prs.length} prompt siap salin dibuat di bawah!`;$('prsec').scrollIntoView({behavior:'smooth'});return}
-  const id=++genId;results=new Array(prs.length).fill(null);$('go').disabled=true;$('tbar').style.display='none';$('pw').style.display='block';$('pf').style.width='5%';$('prog').textContent='Memulai…';
+  if(currentlyGenerating){cancelGeneration();return;}
+
+  const prs=buildPrompts();curPr=prs;
+  const key=$('key').value.trim();
+  const mod=$('model').value.trim()||'google/gemini-2.5-flash-image';
+  const rat=$('ratio').value;
+  currentKey=key;currentMod=mod;currentRat=rat;
+
+  $('msg').className='msg';$('msg').textContent='';
+  renderPr(prs);
+
+  if(!key){
+    $('msg').className='msg ok';
+    $('msg').textContent=`✨ ${prs.length} prompt siap salin dibuat di bawah!`;
+    $('prsec').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  if(!photo?.dataUrl){
+    $('msg').className='msg err';
+    $('msg').textContent='⚠️ Upload foto produk terlebih dahulu supaya AI tahu produk apa yang dibuat.';
+    $('drop').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+
+  genId++;
+  const thisGen=genId;
+  currentAbort=new AbortController();
+  results=new Array(prs.length).fill(null);
+  setGenerating(true);
+  $('tbar').style.display='none';
+  $('retryFail').style.display='none';
+  $('pw').style.display='block';
+  $('pf').style.width='3%';
+  $('prog').textContent='Memulai…';
   $('grid').style.setProperty('--ar',rat.replace(':','/'));
   $('grid').innerHTML=prs.map((p,i)=>`<div class="tile"><div><div class="sp"></div>#${i+1} ${esc(p.t)}</div></div>`).join('');
-  try{
-    setDone(0,await genOne(prs[0],null,key,mod,rat),prs[0].t,prs,key,mod,rat);
-    $('pf').style.width=`${Math.round(100/prs.length)}%`;$('prog').textContent=`1 / ${prs.length} selesai`;
-  }catch(e){$('go').disabled=false;$('pw').style.display='none';$('msg').className='msg err';$('msg').textContent='Gagal: '+e.message;return}
-  for(let i=1;i<prs.length;i++){
-    if(id!==genId)return;
-    try{setDone(i,await genOne(prs[i],results[0],key,mod,rat),prs[i].t,prs,key,mod,rat)}catch(e){$('grid').children[i].innerHTML='Gagal'}
-    $('pf').style.width=`${Math.round(((i+1)/prs.length)*100)}%`;$('prog').textContent=`${i+1} / ${prs.length} selesai`;
+
+  let done=0,failed=0;
+  for(let i=0;i<prs.length;i++){
+    if(thisGen!==genId)return;
+    try{
+      const ref=($('useRef').checked&&i>0&&results[0])?results[0]:null;
+      const u=await genOne(prs[i],ref);
+      if(thisGen!==genId)return;
+      setDone(i,u,prs[i].t);
+    }catch(e){
+      if(e.name==='AbortError'){return}
+      if(thisGen!==genId)return;
+      failed++;
+      tileError(i,e.message||'Gagal');
+    }
+    done++;
+    updateProgress(done);
   }
-  $('go').disabled=false;$('pw').style.display='none';$('msg').className='msg ok';$('msg').textContent='🎉 Selesai! Ketuk gambar untuk memperbesar atau unduh ZIP.';
-  if(results.some(Boolean))$('tbar').style.display='flex';
+
+  if(thisGen!==genId)return;
+  setGenerating(false);
+  $('pw').style.display='none';
+
+  if(results.some(Boolean)){
+    $('tbar').style.display='flex';
+    updateFailBtn();
+    if(failed>0){
+      $('msg').className='msg ok';
+      $('msg').textContent=`🎉 Selesai! ${results.filter(Boolean).length} berhasil, ${failed} gagal. Ketuk "Ulangi Gagal" untuk mencoba lagi.`;
+    }else{
+      $('msg').className='msg ok';
+      $('msg').textContent='🎉 Semua berhasil! Ketuk gambar untuk memperbesar atau unduh ZIP.';
+    }
+  }else{
+    $('msg').className='msg err';
+    $('msg').textContent='Semua gagal. Coba cek API key, kredit, atau ganti model.';
+  }
+};
+
+$('retryFail').onclick=async()=>{
+  const fails=[];
+  results.forEach((u,i)=>{if(!u)fails.push(i)});
+  if(!fails.length)return;
+  if(!currentKey){$('msg').className='msg err';$('msg').textContent='Isi API key dulu.';return}
+  genId++;
+  const thisGen=genId;
+  currentAbort=new AbortController();
+  $('retryFail').disabled=true;
+  $('retryFail').textContent='⏳ Mencoba ulang…';
+  let ok=0;
+  for(const i of fails){
+    if(thisGen!==genId)return;
+    const tile=$('grid').children[i];
+    if(tile)tile.innerHTML='<div><div class="sp"></div>Ulang…</div>';
+    try{
+      const ref=($('useRef').checked&&results[0])?results[0]:null;
+      const u=await genOne(curPr[i],ref);
+      if(thisGen!==genId)return;
+      setDone(i,u,curPr[i].t);ok++;
+    }catch(e){
+      if(e.name==='AbortError')return;
+      if(thisGen!==genId)return;
+      tileError(i,e.message||'Gagal');
+    }
+  }
+  $('retryFail').disabled=false;
+  updateFailBtn();
+  $('msg').className='msg ok';
+  $('msg').textContent=`🔄 ${ok} berhasil diulang, ${fails.length-ok} masih gagal.`;
 };
 
 $('dlAll').onclick=async()=>{
-  const ok=results.map((u,i)=>({u,i,t:curPr[i]?.t||'feed'})).filter(x=>x.u);if(!ok.length)return;
+  const ok=results.map((u,i)=>({u,i,t:curPr[i]?.t||'feed'})).filter(x=>x.u);
+  if(!ok.length){$('msg').className='msg err';$('msg').textContent='Belum ada hasil untuk diunduh.';return}
   const b=$('dlAll');b.disabled=true;b.textContent='⏳ Mengemas ZIP…';
   try{
     const zip=new JSZip();
-    for(const x of ok)zip.file(`${String(x.i+1).padStart(2,'0')}-${x.t.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`,await urlToBlob(x.u));
+    for(const x of ok){
+      const name=`${String(x.i+1).padStart(2,'0')}-${x.t.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'feed'}.png`;
+      zip.file(name,await urlToBlob(x.u));
+    }
     dlBlob(await zip.generateAsync({type:'blob'}),`feed-studio-${ok.length}-feed.zip`);
     b.textContent='✅ Terunduh!';setTimeout(()=>{b.textContent='📦 Unduh Semua (.ZIP)';b.disabled=false},2000);
-  }catch(e){for(const x of ok){await dlOne(x.u,`feed-${x.i+1}`);await new Promise(r=>setTimeout(r,300))}b.textContent='📦 Unduh Semua (.ZIP)';b.disabled=false}
+  }catch(e){
+    for(let i=0;i<ok.length;i++){
+      await dlOne(ok[i].u,`feed-${ok[i].i+1}`);
+      await new Promise(r=>setTimeout(r,350));
+    }
+    b.textContent='📦 Unduh Semua (.ZIP)';b.disabled=false;
+    $('msg').className='msg warn';
+    $('msg').textContent='ZIP gagal — gambar diunduh satu per satu.';
+  }
 };
 </script>
 </body>
