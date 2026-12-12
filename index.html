@@ -34,7 +34,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;backgrou
 .drop .ok{color:var(--m);font-weight:700;font-size:13.5px}
 .drop .h1{color:var(--ink);font-weight:700;font-size:13px;display:block}
 .drop .h2{color:var(--mut);font-size:11.5px;display:block;margin-top:2px}
-.rm{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:9px;border:1.5px solid var(--ln);background:#fff;font-weight:700;cursor:pointer;font-size:13px}
+.rm{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:9px;border:1.5px solid var(--ln);background:#fff;font-weight:700;cursor:pointer;font-size:13px;z-index:2}
 input[type=text],input[type=password],input[type=number],select,textarea{width:100%;font:inherit;font-size:15px;font-weight:500;padding:12px 13px;border:1.5px solid var(--ln);border-radius:13px;background:#fffdfb;color:var(--ink);-webkit-appearance:none;appearance:none}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237c6a5e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(255,107,74,.14)}
@@ -125,9 +125,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
       <div class="d-ic" id="dIc">📸</div>
       <div id="dCt"><span class="h1">Ketuk untuk pilih foto produk</span><span class="h2">JPG / PNG / WEBP · max 10 MB</span></div>
     </label>
-    <div class="st gap"><div class="stl"><span class="n">2</span>Nama Brand / Usaha</div></div>
+
+    <div class="st gap"><div class="stl"><span class="n">2</span>Foto Referensi Gaya</div><span class="tag0">Opsional</span></div>
+    <label class="drop" id="dropRef" style="min-height:80px">
+      <input type="file" id="fileRef" accept="image/png,image/jpeg,image/webp" hidden>
+      <div class="d-ic" id="dIcRef" style="width:38px;height:38px;font-size:18px">🎨</div>
+      <div id="dCtRef">
+        <span class="h1" style="font-size:12px">Ketuk pilih gambar referensi</span>
+        <span class="h2">AI akan meniru layout & gaya foto ini</span>
+      </div>
+    </label>
+
+    <div class="st gap"><div class="stl"><span class="n">3</span>Nama Brand / Usaha</div></div>
     <input type="text" id="brand" value="Dapur Mama Bhoki" placeholder="Nama brand Anda" maxlength="40">
-    <div class="st gap"><div class="stl"><span class="n">3</span>Kategori Bisnis</div></div>
+    
+    <div class="st gap"><div class="stl"><span class="n">4</span>Kategori Bisnis</div></div>
     <select id="cat">
       <option value="food-cafe">Makanan · Kafe & Minuman</option>
       <option value="food-catering">Makanan · Katering & Kuliner</option>
@@ -142,7 +154,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
   </section>
 
   <section class="card">
-    <div class="st"><div class="stl"><span class="n">4</span>Palet Warna Brand</div><span class="tag0">Ketuk preset</span></div>
+    <div class="st"><div class="stl"><span class="n">5</span>Palet Warna Brand</div><span class="tag0">Ketuk preset</span></div>
     <div class="cols">
       <label class="cc"><div class="sw" id="sw1" style="background:#b84a27"><input type="color" id="c1" value="#b84a27" aria-label="Warna utama"></div><span>Utama</span></label>
       <label class="cc"><div class="sw" id="sw2" style="background:#fdf3e7"><input type="color" id="c2" value="#fdf3e7" aria-label="Warna latar"></div><span>Latar</span></label>
@@ -156,7 +168,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
       <button type="button" class="pb0" data-c="#1d4ed8,#eff6ff,#38bdf8"><span class="dots"><i style="background:#1d4ed8"></i><i style="background:#eff6ff"></i><i style="background:#38bdf8"></i></span>Modern</button>
     </div>
 
-    <div class="st gap"><div class="stl"><span class="n">5</span>Ukuran Desain</div></div>
+    <div class="st gap"><div class="stl"><span class="n">6</span>Ukuran Desain</div></div>
     <input type="hidden" id="ratio" value="4:5">
     <div class="pgrid" id="rp">
       <button type="button" class="op" data-v="1:1"><b>1:1</b><span>Feed Kotak</span></button>
@@ -166,7 +178,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
       <button type="button" class="op" data-v="16:9"><b>16:9</b><span>Banner</span></button>
     </div>
 
-    <div class="st gap"><div class="stl"><span class="n">6</span>Jumlah Postingan</div></div>
+    <div class="st gap"><div class="stl"><span class="n">7</span>Jumlah Postingan</div></div>
     <input type="hidden" id="count" value="9">
     <div class="crow" id="cp">
       <button type="button" class="cp" data-v="1">1</button>
@@ -176,7 +188,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
       <button type="button" class="cp" data-v="12">12</button>
     </div>
 
-    <div class="st gap"><div class="stl"><span class="n">7</span>Info Singkat (Harga / WA)</div><span class="tag0">Opsional</span></div>
+    <div class="st gap"><div class="stl"><span class="n">8</span>Info Singkat (Harga / WA)</div><span class="tag0">Opsional</span></div>
     <textarea id="extra" rows="2" placeholder="mis. Mulai 15rb · WA 0878-7644-4013" maxlength="120"></textarea>
   </section>
 
@@ -191,7 +203,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
     <button type="button" id="clr" style="margin-top:5px;background:none;border:0;color:#d93829;font-size:12px;font-weight:700;cursor:pointer;padding:0">Hapus key tersimpan</button>
     <div class="ph">⚡ Model Cepat</div>
     <div class="chips" id="chips"></div>
-    <label class="chk"><input type="checkbox" id="useRef" checked> Gunakan hasil #1 sebagai acuan gaya untuk #2, #3, … (lebih konsisten)</label>
+    <label class="chk"><input type="checkbox" id="useRef" checked> Gunakan hasil #1 sebagai acuan gaya untuk #2, #3, … (jika tidak ada foto referensi manual)</label>
     <div class="ph">🔍 Semua Model Gambar dari OpenRouter</div>
     <div class="rec" id="rec">Memuat katalog model…</div>
     <div class="mt"><input type="text" id="mq" placeholder="Cari model…"><select id="msort"><option value="price">Termurah</option><option value="name">A–Z</option></select></div>
@@ -223,20 +235,12 @@ const $=id=>document.getElementById(id),
 st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}},
 esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let photo=null,results=[],curPr=[],genId=0,
+let photo=null,refPhoto=null,results=[],curPr=[],genId=0,
     currentKey='',currentMod='',currentRat='4:5',
     currentlyGenerating=false,currentAbort=null,
     unsupportedConfigModels=new Set(),
-    allModels=[]; // gabungan dari /models?output_modalities=image dan /images/models
+    allModels=[];
 
-/* ============================================================
-   KATALOG MODEL — perbaikan utama
-   Sebelumnya: GET /api/v1/models tanpa filter => hanya model teks.
-   Sekarang: panggil dua endpoint resmi OpenRouter:
-   1. /api/v1/models?output_modalities=image   (semua model gambar)
-   2. /api/v1/images/models                     (katalog gambar khusus)
-   lalu digabung & deduplikasi berdasarkan id.
-   ============================================================ */
 const FALLBACK_MODELS=[
   {id:'google/gemini-2.5-flash-image',name:'Google: Gemini 2.5 Flash Image',inp:['text','image'],pricePerImage:null,priceLabel:'$0.30/M in',endpoint:'chat'},
   {id:'black-forest-labs/flux.2-klein-4b',name:'FLUX.2 Klein 4B',inp:['text','image'],pricePerImage:null,priceLabel:'$0.014/MP',endpoint:'images'},
@@ -251,9 +255,7 @@ function normalizeModel(raw,source){
   const inp=arch.input_modalities||raw.input_modalities||['text'];
   const out=arch.output_modalities||raw.output_modalities||['text'];
 
-  // --- parsing harga ---
   let pricePerImage=null,priceLabel=null;
-  // prioritas 1: pricing array per-endpoint (format baru)
   const pricingArr=raw.pricing||raw.endpoints?.[0]?.pricing;
   if(Array.isArray(pricingArr)){
     const outImg=pricingArr.find(p=>p.billable==='output_image'||p.unit==='image');
@@ -262,7 +264,6 @@ function normalizeModel(raw,source){
       priceLabel=pricePerImage===0?'GRATIS':`$${pricePerImage.toFixed(3)}/gambar`;
     }
   }
-  // prioritas 2: pricing object lama (pricing.image / pricing.prompt)
   if(pricePerImage==null&&raw.pricing&&typeof raw.pricing==='object'&&!Array.isArray(raw.pricing)){
     if(raw.pricing.image!=null){
       pricePerImage=parseFloat(raw.pricing.image);
@@ -273,7 +274,6 @@ function normalizeModel(raw,source){
   }
   if(!priceLabel)priceLabel=id.endsWith(':free')?'GRATIS':'—';
 
-  // --- endpoint yang didukung ---
   const endpoints=raw.endpoints?.map(e=>e.name||e.path||'').join(',')||'';
   const supportsChat=endpoints.includes('chat')||inp.includes('image')||out.includes('text');
   const supportsImages=endpoints.includes('/images')||out.includes('image');
@@ -283,20 +283,12 @@ function normalizeModel(raw,source){
   else if(supportsChat)endpoint='chat';
   else endpoint='images';
 
-  return {
-    id,name,inp,
-    pricePerImage,
-    priceLabel,
-    endpoint,
-    source
-  };
+  return { id,name,inp, pricePerImage, priceLabel, endpoint, source };
 }
 
 async function loadModelCatalog(){
   $('rec').textContent='Memuat katalog model gambar dari OpenRouter…';
   const merged=new Map();
-
-  // 1) Models API dengan filter output_modalities=image (WAJIB filter)
   try{
     const url='https://openrouter.ai/api/v1/models?output_modalities=image';
     const res=await fetch(url);
@@ -307,9 +299,7 @@ async function loadModelCatalog(){
         if(m)merged.set(m.id,m);
       });
     }
-  }catch(e){/* abaikan, lanjut ke endpoint berikutnya */}
-
-  // 2) Katalog gambar khusus: /api/v1/images/models
+  }catch(e){}
   try{
     const res=await fetch('https://openrouter.ai/api/v1/images/models');
     if(res.ok){
@@ -319,38 +309,25 @@ async function loadModelCatalog(){
         arr.forEach(raw=>{
           const m=normalizeModel(raw,'images');
           if(m&&!merged.has(m.id))merged.set(m.id,m);
-          else if(m&&merged.has(m.id)){
-            // gabungkan info pricing jika lebih lengkap
-            const old=merged.get(m.id);
-            if(m.pricePerImage!=null&&old.pricePerImage==null)merged.set(m.id,m);
-          }
         });
       }
     }
-  }catch(e){/* abaikan */}
+  }catch(e){}
 
   allModels=Array.from(merged.values());
-
-  // fallback jika dua endpoint gagal total
   if(!allModels.length){
     allModels=FALLBACK_MODELS;
-    $('rec').innerHTML='⚠️ Gagal memuat katalog live. Memakai 3 model cadangan. <button type="button" id="reloadCat">Coba Lagi</button>';
+    $('rec').innerHTML='⚠️ Gagal memuat live. Memakai model cadangan. <button type="button" id="reloadCat">Coba Lagi</button>';
     const rl=$('reloadCat');if(rl)rl.onclick=loadModelCatalog;
   }else{
-    $('rec').textContent=`✅ ${allModels.length} model gambar berhasil dimuat dari OpenRouter.`;
+    $('rec').textContent=`✅ ${allModels.length} model gambar berhasil dimuat.`;
   }
   renderModelList();
-  // pilih model pertama yang cocok jika model saat ini tidak ada di daftar
   const cur=$('model').value.trim();
-  if(!allModels.some(m=>m.id===cur)&&allModels.length){
-    choose(allModels[0].id);
-  }
+  if(!allModels.some(m=>m.id===cur)&&allModels.length) choose(allModels[0].id);
 }
 loadModelCatalog();
 
-/* ============================================================
-   DAFTAR MODEL DI UI
-   ============================================================ */
 function choose(id){
   $('model').value=id;
   st.set('fs_m',id);
@@ -378,7 +355,6 @@ function renderModelList(){
     arr.sort((a,b)=>a.name.localeCompare(b.name));
   }
 
-  // chip model cepat (preset)
   const presets=allModels.slice(0,4);
   $('chips').innerHTML=presets.map(p=>{
     const sel=p.id===cur?' sel':'';
@@ -387,18 +363,16 @@ function renderModelList(){
   }).join('');
   $('chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>choose(c.dataset.id));
 
-  // rekomendasi termurah
   const cheapest=arr.find(m=>m.pricePerImage!=null&&m.pricePerImage>=0);
   if(cheapest&&cheapest.pricePerImage===0){
     $('rec').innerHTML=`Gratis tersedia: <b>${esc(cheapest.name)}</b> <button type="button" id="pb">Pilih</button>`;
   }else if(cheapest){
     $('rec').innerHTML=`Termurah: <b>${esc(cheapest.name)}</b> (${esc(cheapest.priceLabel)}) <button type="button" id="pb">Pilih</button>`;
   }else{
-    $('rec').textContent=`${allModels.length} model gambar tersedia. Pilih dari daftar di bawah.`;
+    $('rec').textContent=`${allModels.length} model gambar tersedia. Pilih dari daftar.`;
   }
   const pb=$('pb');if(pb&&cheapest)pb.onclick=()=>choose(cheapest.id);
 
-  // daftar lengkap
   const list=arr.slice(0,300);
   $('mbox').innerHTML=list.map(m=>{
     const sel=m.id===cur?' sel':'';
@@ -410,13 +384,9 @@ function renderModelList(){
   $('mbox').querySelectorAll('.mrow[data-id]').forEach(r=>{
     r.onclick=()=>choose(r.dataset.id);
   });
-
   $('mcnt').textContent=`${list.length} dari ${allModels.length} model ditampilkan.`;
 }
 
-/* ============================================================
-   EVENT DASAR
-   ============================================================ */
 document.querySelectorAll('#cp .cp').forEach(b=>b.onclick=()=>{
   const v=b.dataset.v;$('count').value=v;$('pill').textContent=v+' Feed';
   if(!currentlyGenerating)$('go').textContent=`⚡ Generate ${v} Feed`;
@@ -450,7 +420,7 @@ function resizeImage(dataUrl,max=1400){
   });
 }
 
-async function handleFile(f){
+async function handleFile(f, isRef=false){
   if(!f)return;
   if(!/^image\/(png|jpeg|webp)$/.test(f.type)){
     $('msg').className='msg err';$('msg').textContent='Format tidak didukung. Gunakan JPG, PNG, atau WEBP.';
@@ -464,18 +434,30 @@ async function handleFile(f){
   const rd=new FileReader();
   rd.onload=async e=>{
     const resized=await resizeImage(e.target.result);
-    photo={dataUrl:resized};
-    $('drop').classList.add('has');$('dIc').style.display='none';
-    $('dCt').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><img src="${photo.dataUrl}" alt="Preview"><div><div class="ok">✓ Foto siap!</div><span class="h2">${esc(f.name.slice(0,24))}</span></div></div><button type="button" class="rm" id="rmP" aria-label="Hapus foto">✕</button>`;
-    $('rmP').onclick=ev=>{
-      ev.preventDefault();ev.stopPropagation();
-      photo=null;$('file').value='';$('drop').classList.remove('has');$('dIc').style.display='grid';
-      $('dCt').innerHTML='<span class="h1">Ketuk untuk pilih foto produk</span><span class="h2">JPG / PNG / WEBP · max 10 MB</span>';
-    };
+    if(isRef){
+      refPhoto={dataUrl:resized};
+      $('dropRef').classList.add('has');$('dIcRef').style.display='none';
+      $('dCtRef').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><img src="${refPhoto.dataUrl}" style="width:50px;height:50px"><div><div class="ok" style="font-size:12px">✓ Referensi siap!</div><span class="h2">${esc(f.name.slice(0,20))}</span></div></div><button type="button" class="rm" id="rmRef" style="top:6px;right:6px;width:26px;height:26px">✕</button>`;
+      $('rmRef').onclick=ev=>{
+        ev.preventDefault();ev.stopPropagation();
+        refPhoto=null;$('fileRef').value='';$('dropRef').classList.remove('has');$('dIcRef').style.display='grid';
+        $('dCtRef').innerHTML='<span class="h1" style="font-size:12px">Ketuk pilih gambar referensi</span><span class="h2">AI akan meniru layout & gaya foto ini</span>';
+      };
+    }else{
+      photo={dataUrl:resized};
+      $('drop').classList.add('has');$('dIc').style.display='none';
+      $('dCt').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><img src="${photo.dataUrl}" alt="Preview"><div><div class="ok">✓ Foto siap!</div><span class="h2">${esc(f.name.slice(0,24))}</span></div></div><button type="button" class="rm" id="rmP" aria-label="Hapus foto">✕</button>`;
+      $('rmP').onclick=ev=>{
+        ev.preventDefault();ev.stopPropagation();
+        photo=null;$('file').value='';$('drop').classList.remove('has');$('dIc').style.display='grid';
+        $('dCt').innerHTML='<span class="h1">Ketuk untuk pilih foto produk</span><span class="h2">JPG / PNG / WEBP · max 10 MB</span>';
+      };
+    }
   };
   rd.readAsDataURL(f);
 }
-$('file').onchange=e=>handleFile(e.target.files[0]);
+$('file').onchange=e=>handleFile(e.target.files[0], false);
+$('fileRef').onchange=e=>handleFile(e.target.files[0], true);
 
 function rBadge(){
   const ok=$('key').value.trim().length>10;
@@ -494,9 +476,6 @@ $('mq').oninput=renderModelList;
 $('msort').onchange=renderModelList;
 $('onlyRef').onchange=renderModelList;
 
-/* ============================================================
-   PROMPT BUILDER
-   ============================================================ */
 const CAT_SCENE={
   'food-cafe':'Warm cafe editorial mood. Place the exact beverage/drink product realistically on a textured wooden cafe table with natural window light, ceramic props, subtle steam or condensation, and modern magazine graphic framing.',
   'food-catering':'Commercial culinary photography mood. Place the exact dish realistically on an elegant ceramic plate with natural morning sunlight, fresh ingredient garnishes, soft contact shadows, and appetizing editorial magazine graphic framing.',
@@ -536,9 +515,17 @@ function buildPrompts(){
     ? `INFO SECTION (use verbatim, do not modify): "${ex}". If it contains a price or phone number, render it exactly. If not, do NOT invent any price or phone number — instead display "TANYA HARGA" or omit the price entirely.`
     : `No price or contact info was provided. Do NOT invent any price, phone number, or WhatsApp link. If the layout requires a price area, display "TANYA HARGA" instead.`;
 
+  // Instruksi khusus jika ada gambar referensi
+  let refInstruction = "";
+  if(refPhoto) {
+    refInstruction = `CRITICAL VISUAL INSTRUCTION: You are provided with TWO images. The FIRST image is a STYLE REFERENCE (use its exact layout, typography style, color grading, and composition). The SECOND image is the ACTUAL PRODUCT. Recreate the design style of the FIRST image, but replace the main object with the product from the SECOND image. Do not alter the shape or texture of the product from the SECOND image. `;
+  } else {
+    refInstruction = `CRITICAL PRODUCT RULE: Keep the exact product from the uploaded reference photo intact — do not alter its appearance, ingredients, color, or shape. Reposition and restyle the environment around it, never the product itself. `;
+  }
+
   const styleDNA=
     `Create a cohesive, agency-grade Instagram graphic design (${r} aspect ratio) for brand "${b}". `+
-    `CRITICAL PRODUCT RULE: Keep the exact product from the uploaded reference photo intact — do not alter its appearance, ingredients, color, or shape. Reposition and restyle the environment around it, never the product itself. `+
+    refInstruction +
     `VISUAL ENVIRONMENT & COMPOSITION: ${scene} Never leave the background as a plain flat solid color; always include rich depth, surface texture, soft shadows, and modern graphic layout elements (badges, frames, cards, or subtle gradients). `+
     `STRICT BRAND PALETTE: Primary ${cols[0]}, background/surface tone ${cols[1]}, accent highlights ${cols[2]}. `+
     `STRICT TYPOGRAPHY & SPELLING RULE: All Indonesian text inside quotes MUST be rendered with clean modern bold sans-serif fonts and be spelled 100% correctly — double-check every single letter before rendering. If unsure about a word, use a simpler synonym. Do NOT generate gibberish text, lorem-ipsum, or random alphabets. Include the brand name "${b}" clearly in every design. `+
@@ -561,9 +548,6 @@ function renderPr(prs){
   });
 }
 
-/* ============================================================
-   GENERATE GAMBAR — dukung chat completions & images endpoint
-   ============================================================ */
 async function urlToBlob(u){
   if(u.startsWith('data:')){
     const[h,b]=u.split(','),m=(h.match(/:(.*?);/)||[])[1]||'image/png',
@@ -602,8 +586,21 @@ function extractImageFromChat(d){
 async function genViaChat(prompt,refUrl){
   const key=currentKey,mod=currentMod,rat=currentRat;
   const ct=[{type:'text',text:prompt}];
-  if(photo?.dataUrl)ct.push({type:'image_url',image_url:{url:photo.dataUrl}});
-  if(refUrl&&refUrl!==photo?.dataUrl)ct.push({type:'image_url',image_url:{url:refUrl}});
+  
+  // Logika pengiriman gambar:
+  // 1. Jika ada referensi manual (refPhoto), kirim refPhoto DULU (sebagai Image 1 / Style Ref).
+  // 2. Lalu kirim foto produk (photo) sebagai Image 2.
+  // 3. Jika tidak ada ref manual tapi opsi auto-consistency menyala (refUrl), kirim refUrl sebagai Image 1.
+  
+  if(refPhoto?.dataUrl) {
+    ct.push({type:'image_url',image_url:{url:refPhoto.dataUrl}});
+    if(photo?.dataUrl) ct.push({type:'image_url',image_url:{url:photo.dataUrl}});
+  } else if(refUrl && photo?.dataUrl) {
+    ct.push({type:'image_url',image_url:{url:refUrl}});
+    ct.push({type:'image_url',image_url:{url:photo.dataUrl}});
+  } else if(photo?.dataUrl) {
+    ct.push({type:'image_url',image_url:{url:photo.dataUrl}});
+  }
 
   const body={model:mod,messages:[{role:'user',content:ct}],modalities:['image','text']};
   if(!unsupportedConfigModels.has(mod))body.image_config={aspect_ratio:rat};
@@ -632,12 +629,20 @@ async function genViaChat(prompt,refUrl){
 async function genViaImages(prompt,refUrl){
   const key=currentKey,mod=currentMod,rat=currentRat;
   const body={model:mod,prompt:prompt,aspect_ratio:rat,n:1};
-  if(refUrl||photo?.dataUrl){
-    const refs=[];
-    if(photo?.dataUrl)refs.push({type:'image_url',image_url:{url:photo.dataUrl}});
-    if(refUrl&&refUrl!==photo?.dataUrl)refs.push({type:'image_url',image_url:{url:refUrl}});
-    if(refs.length)body.input_references=refs;
+  
+  const refs=[];
+  if(refPhoto?.dataUrl) {
+    refs.push({type:'image_url',image_url:{url:refPhoto.dataUrl}});
+    if(photo?.dataUrl) refs.push({type:'image_url',image_url:{url:photo.dataUrl}});
+  } else if(refUrl && photo?.dataUrl) {
+    refs.push({type:'image_url',image_url:{url:refUrl}});
+    refs.push({type:'image_url',image_url:{url:photo.dataUrl}});
+  } else if(photo?.dataUrl) {
+    refs.push({type:'image_url',image_url:{url:photo.dataUrl}});
   }
+  
+  if(refs.length) body.input_references=refs;
+
   const r=await fetch('https://openrouter.ai/api/v1/images',{
     method:'POST',
     headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':location.href,'X-Title':'Feed Studio'},
@@ -665,18 +670,15 @@ async function genOne(pObj,refUrl){
     try{
       return await genViaImages(pObj.p,refUrl);
     }catch(e){
-      // beberapa model images-only ternyata juga bisa chat; coba sekali
       if(/chat|404|not found/i.test(e.message||'')){
         return await genViaChat(pObj.p,refUrl);
       }
       throw e;
     }
   }
-  // default chat
   try{
     return await genViaChat(pObj.p,refUrl);
   }catch(e){
-    // jika model chat ternyata images-only
     if(/images endpoint|not support chat|404/i.test(e.message||'')){
       return await genViaImages(pObj.p,refUrl);
     }
@@ -779,9 +781,6 @@ function cancelGeneration(){
   if(results.some(Boolean))$('tbar').style.display='flex';
 }
 
-/* ============================================================
-   TOMBOL GENERATE
-   ============================================================ */
 $('go').onclick=async()=>{
   if(currentlyGenerating){cancelGeneration();return;}
 
@@ -802,7 +801,7 @@ $('go').onclick=async()=>{
   }
   if(!photo?.dataUrl){
     $('msg').className='msg err';
-    $('msg').textContent='⚠️ Upload foto produk terlebih dahulu.';
+    $('msg').textContent='⚠️ Upload foto produk utama terlebih dahulu.';
     $('drop').scrollIntoView({behavior:'smooth'});
     return;
   }
@@ -830,7 +829,8 @@ $('go').onclick=async()=>{
   for(let i=0;i<prs.length;i++){
     if(thisGen!==genId)return;
     try{
-      const ref=($('useRef').checked&&i>0&&results[0])?results[0]:null;
+      // Logika Auto-Consistency: Hanya jalan jika tidak ada gambar referensi manual dari user
+      const ref=($('useRef').checked&&i>0&&results[0]&&!refPhoto)?results[0]:null;
       const u=await genOne(prs[i],ref);
       if(thisGen!==genId)return;
       setDone(i,u,prs[i].t);
@@ -879,7 +879,7 @@ $('retryFail').onclick=async()=>{
     const tile=$('grid').children[i];
     if(tile)tile.innerHTML='<div><div class="sp"></div>Ulang…</div>';
     try{
-      const ref=($('useRef').checked&&results[0])?results[0]:null;
+      const ref=($('useRef').checked&&results[0]&&!refPhoto)?results[0]:null;
       const u=await genOne(curPr[i],ref);
       if(thisGen!==genId)return;
       setDone(i,u,curPr[i].t);ok++;
