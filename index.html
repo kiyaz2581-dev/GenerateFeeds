@@ -14,7 +14,7 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior-y:none}
 body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:14px 14px calc(114px + env(safe-area-inset-bottom));line-height:1.45}
-.wrap{max-width:520px;margin:0 auto}
+.wrap{max-width:540px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 14px}
 .b-box{display:flex;align-items:center;gap:11px;min-width:0}
 .logo{width:44px;height:44px;border-radius:15px;background:var(--pg);display:grid;place-items:center;color:#fff;font-size:21px;box-shadow:0 6px 14px rgba(255,107,74,.32);transform:rotate(-3deg);flex-shrink:0}
@@ -71,7 +71,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
 .rec{margin-top:8px;font-size:12px;background:var(--sy);border:1.5px solid #ffe08a;border-radius:11px;padding:8px 10px}
 .rec button{margin-top:5px;font-size:11px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:7px;padding:3px 9px;cursor:pointer}
 .mt{display:flex;gap:7px;margin-top:8px}.mt input{flex:1;padding:9px 11px;font-size:13px}.mt select{width:auto;padding:9px 30px 9px 10px;font-size:12.5px}
-.mbox{border:1.5px solid var(--ln);border-radius:12px;background:#fffdfb;max-height:220px;overflow-y:auto;margin-top:8px}
+.mbox{border:1.5px solid var(--ln);border-radius:12px;background:#fffdfb;max-height:240px;overflow-y:auto;margin-top:8px}
 .mrow{padding:9px 11px;border-bottom:1px solid var(--ln);cursor:pointer}.mrow:last-child{border-bottom:0}
 .mrow.sel{background:var(--ps);box-shadow:inset 4px 0 0 var(--p)}
 .mrow .t{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}.mrow b{font-size:12.5px}.mrow .id{font-size:10.5px;color:var(--mut);word-break:break-all}
@@ -98,7 +98,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
 .prh{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px}.prh b{color:var(--pd);font-size:12px}
 .pr button{font:inherit;font-size:11px;font-weight:700;border:1.5px solid var(--ln);background:#fffaf7;border-radius:8px;padding:4px 9px;cursor:pointer;white-space:nowrap}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(255,249,242,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--ln)}
-.din{max-width:520px;margin:0 auto}
+.din{max-width:540px;margin:0 auto}
 .bgo{width:100%;border:0;border-radius:15px;padding:14px;font:inherit;font-size:16px;font-weight:800;color:#fff;background:var(--pg);box-shadow:0 7px 18px -4px rgba(255,107,74,.5);cursor:pointer;transition:.15s}
 .bgo:disabled{opacity:.65}
 .bgo.cancel{background:linear-gradient(135deg,#d93829,#ef4444);box-shadow:0 7px 18px -4px rgba(217,56,41,.5)}
@@ -189,13 +189,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
     <input type="password" id="key" placeholder="sk-or-v1-..." autocomplete="off">
     <label class="chk"><input type="checkbox" id="rem"> Simpan key di browser ini</label>
     <button type="button" id="clr" style="margin-top:5px;background:none;border:0;color:#d93829;font-size:12px;font-weight:700;cursor:pointer;padding:0">Hapus key tersimpan</button>
-    <div class="ph">⚡ Model Cepat (Disarankan Gemini 3.1 untuk Teks Tajam)</div>
+    <div class="ph">⚡ Model Cepat</div>
     <div class="chips" id="chips"></div>
     <label class="chk"><input type="checkbox" id="useRef" checked> Gunakan hasil #1 sebagai acuan gaya untuk #2, #3, … (lebih konsisten)</label>
-    <div class="ph">🔍 Semua Model Gambar</div>
-    <div class="rec" id="rec">Memuat model…</div>
+    <div class="ph">🔍 Semua Model Gambar dari OpenRouter</div>
+    <div class="rec" id="rec">Memuat katalog model…</div>
     <div class="mt"><input type="text" id="mq" placeholder="Cari model…"><select id="msort"><option value="price">Termurah</option><option value="name">A–Z</option></select></div>
-    <label class="chk"><input type="checkbox" id="onlyRef" checked> Hanya model yang menerima foto</label>
+    <label class="chk"><input type="checkbox" id="onlyRef" checked> Hanya model yang menerima foto referensi</label>
     <div class="mbox" id="mbox"></div>
     <label>ID Model Terpilih</label>
     <input type="text" id="model" value="google/gemini-2.5-flash-image">
@@ -223,63 +223,200 @@ const $=id=>document.getElementById(id),
 st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}},
 esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let photo=null,results=[],curPr=[],genId=0,currentKey='',currentMod='',currentRat='4:5',currentlyGenerating=false,currentAbort=null;
-const unsupportedConfigModels=new Set();
+let photo=null,results=[],curPr=[],genId=0,
+    currentKey='',currentMod='',currentRat='4:5',
+    currentlyGenerating=false,currentAbort=null,
+    unsupportedConfigModels=new Set(),
+    allModels=[]; // gabungan dari /models?output_modalities=image dan /images/models
 
-const CAT_SCENE={
-  'food-cafe':'Warm cafe editorial mood. Place the exact beverage/drink product realistically on a textured wooden cafe table with natural window light, ceramic props, subtle steam or condensation, and modern magazine graphic framing.',
-  'food-catering':'Commercial culinary photography mood. Place the exact dish realistically on an elegant ceramic plate with natural morning sunlight, fresh ingredient garnishes, soft contact shadows, and appetizing editorial magazine graphic framing.',
-  'fashion':'High-end editorial fashion lookbook graphic. Studio softbox lighting, subtle architectural shadow backdrop, modern geometric border frames, stylish magazine typography.',
-  'beauty':'Luxury skincare & beauty social media poster. Soft diffused studio glow, clean aesthetic podium, subtle botanical or water-droplet accents, sleek minimalist editorial composition.',
-  'service':'Modern professional service poster. Clean geometric layout with subtle blue-tone gradient, floating UI cards, crisp iconography, agency-grade framing.',
-  'property':'Luxury real estate poster. Architectural composition with soft golden hour light, elegant serif accents, floating info card overlays.',
-  'edu':'Modern education poster. Clean study-desk context, playful yet professional layout, floating icons, high-contrast readable typography.',
-  'health':'Health & wellness poster. Fresh natural backdrop with botanical accents, dynamic diagonal frames, energetic yet clean typography.',
-  'digital':'Modern digital product poster. Sleek dark gradient with neon accent glow, floating device mockups, tech-forward composition.',
-  'default':'Modern commercial advertising social media poster. Layered depth cards, subtle drop shadows, clean geometric accents, textured premium background, agency-grade graphic design.'
-};
-
-const CONCEPTS=[
-  ['Hero Produk','HERO POST: Bold top title "SPESIAL HARI INI", large appetizing hero shot of the product on a styled surface, clean brand signature pill at the bottom.'],
-  ['Promo Spesial','PROMO POST: Diagonal split-card layout with a vibrant circular sticker badge "PROMO SPESIAL", dynamic product framing, and bold bottom CTA button "PESAN SEKARANG".'],
-  ['3 Keunggulan','FEATURES POST: Split editorial layout — product featured on the left, 3 sleek rounded badge cards on the right with short benefit statements (use contextually appropriate short Indonesian phrases like "100% SEGAR", "PORSI MANTAP", "SIAP ANTAR").'],
-  ['Menu & Harga','MENU SHOWCASE POST: Framed magazine card layout highlighting the product with a clean price tag ribbon and neat info banner at the bottom.'],
-  ['Testimoni','TESTIMONIAL POST: Warm lifestyle background with the product in the foreground and a floating white review card with 5 golden stars and a short Indonesian quote like "ENAK & BIKIN NAGIH!".'],
-  ['Di Balik Layar','BEHIND THE SCENES POST: Warm atmospheric craft close-up mood with soft bokeh, rustic props, and minimal storytelling badge "DIBUAT FRESH SETIAP HARI".'],
-  ['Cara Pesan','HOW TO ORDER POST: Clean modern infographic poster with the product at the center and 3 numbered step pills like "1. PILIH MENU", "2. CHAT WA", "3. DIANTAR".'],
-  ['Tips & Fakta','EDITORIAL TIP POST: Bold modern typography poster with a framed circular product inset and clean graphic dividers featuring a short relevant Indonesian tip headline.'],
-  ['Ajakan Order','CLOSING CTA POST: High-impact banner with bold header "YUK ORDER SEKARANG", rich layered background shapes, and clear contact card at the bottom.'],
-  ['Close-Up Detail','MACRO DETAIL POST: Dramatic close-up angle highlighting the rich texture and quality of the product with a sleek minimal tag "KUALITAS TERBAIK".'],
-  ['Paket Hemat','BUNDLE OFFER POST: Festive sunburst & layered card framing around the product with a prominent ribbon badge "PAKET HEMAT".'],
-  ['Terima Kasih','APPRECIATION POST: Warm aesthetic thank-you card layout with soft decorative borders, framed product shot, and headline "TERIMA KASIH PELANGGAN SETIA".']
+/* ============================================================
+   KATALOG MODEL — perbaikan utama
+   Sebelumnya: GET /api/v1/models tanpa filter => hanya model teks.
+   Sekarang: panggil dua endpoint resmi OpenRouter:
+   1. /api/v1/models?output_modalities=image   (semua model gambar)
+   2. /api/v1/images/models                     (katalog gambar khusus)
+   lalu digabung & deduplikasi berdasarkan id.
+   ============================================================ */
+const FALLBACK_MODELS=[
+  {id:'google/gemini-2.5-flash-image',name:'Google: Gemini 2.5 Flash Image',inp:['text','image'],pricePerImage:null,priceLabel:'$0.30/M in',endpoint:'chat'},
+  {id:'black-forest-labs/flux.2-klein-4b',name:'FLUX.2 Klein 4B',inp:['text','image'],pricePerImage:null,priceLabel:'$0.014/MP',endpoint:'images'},
+  {id:'recraft/recraft-v4.1-flash-v2:free',name:'Recraft V4.1 (Free)',inp:['text','image'],pricePerImage:0,priceLabel:'GRATIS',endpoint:'images'}
 ];
 
-function hasPriceLike(text){
-  return /\d{2,}[.,]?\d*\s*(rb|ribu|k|jt|juta)?/i.test(text||'') && /(rp|rp\.|idr|k|rb|ribu|jt|juta|\d)/i.test(text||'');
+function normalizeModel(raw,source){
+  const id=raw.id||raw.model||'';
+  if(!id)return null;
+  const name=raw.name||raw.display_name||id;
+  const arch=raw.architecture||{};
+  const inp=arch.input_modalities||raw.input_modalities||['text'];
+  const out=arch.output_modalities||raw.output_modalities||['text'];
+
+  // --- parsing harga ---
+  let pricePerImage=null,priceLabel=null;
+  // prioritas 1: pricing array per-endpoint (format baru)
+  const pricingArr=raw.pricing||raw.endpoints?.[0]?.pricing;
+  if(Array.isArray(pricingArr)){
+    const outImg=pricingArr.find(p=>p.billable==='output_image'||p.unit==='image');
+    if(outImg&&outImg.cost_usd!=null){
+      pricePerImage=parseFloat(outImg.cost_usd);
+      priceLabel=pricePerImage===0?'GRATIS':`$${pricePerImage.toFixed(3)}/gambar`;
+    }
+  }
+  // prioritas 2: pricing object lama (pricing.image / pricing.prompt)
+  if(pricePerImage==null&&raw.pricing&&typeof raw.pricing==='object'&&!Array.isArray(raw.pricing)){
+    if(raw.pricing.image!=null){
+      pricePerImage=parseFloat(raw.pricing.image);
+      priceLabel=pricePerImage===0?'GRATIS':`$${pricePerImage.toFixed(3)}/gambar`;
+    }else if(raw.pricing.prompt!=null){
+      priceLabel=`$${(parseFloat(raw.pricing.prompt)*1e6).toFixed(2)}/M`;
+    }
+  }
+  if(!priceLabel)priceLabel=id.endsWith(':free')?'GRATIS':'—';
+
+  // --- endpoint yang didukung ---
+  const endpoints=raw.endpoints?.map(e=>e.name||e.path||'').join(',')||'';
+  const supportsChat=endpoints.includes('chat')||inp.includes('image')||out.includes('text');
+  const supportsImages=endpoints.includes('/images')||out.includes('image');
+  let endpoint='chat';
+  if(supportsImages&&!supportsChat)endpoint='images';
+  else if(!supportsChat&&supportsImages)endpoint='images';
+  else if(supportsChat)endpoint='chat';
+  else endpoint='images';
+
+  return {
+    id,name,inp,
+    pricePerImage,
+    priceLabel,
+    endpoint,
+    source
+  };
 }
 
-function buildPrompts(){
-  const n=+$('count').value||9, r=$('ratio').value,
-    b=($('brand').value.trim()||'Brand').slice(0,40),
-    catKey=$('cat').value,
-    cols=[$('c1').value,$('c2').value,$('c3').value],
-    ex=($('extra').value.trim()||'').slice(0,120);
-  const scene=CAT_SCENE[catKey]||CAT_SCENE.default;
-  const infoBlock = ex
-    ? `INFO SECTION (use verbatim, do not modify): "${ex}". If it contains a price or phone number, render it exactly. If not, do NOT invent any price or phone number — instead display "TANYA HARGA" or omit the price entirely.`
-    : `No price or contact info was provided. Do NOT invent any price, phone number, or WhatsApp link. If the layout requires a price area, display "TANYA HARGA" instead.`;
+async function loadModelCatalog(){
+  $('rec').textContent='Memuat katalog model gambar dari OpenRouter…';
+  const merged=new Map();
 
-  const styleDNA =
-    `Create a cohesive, agency-grade Instagram graphic design (${r} aspect ratio) for brand "${b}". `+
-    `CRITICAL PRODUCT RULE: Keep the exact product from the uploaded reference photo intact — do not alter its appearance, ingredients, color, or shape. Reposition and restyle the environment around it, never the product itself. `+
-    `VISUAL ENVIRONMENT & COMPOSITION: ${scene} Never leave the background as a plain flat solid color; always include rich depth, surface texture, soft shadows, and modern graphic layout elements (badges, frames, cards, or subtle gradients). `+
-    `STRICT BRAND PALETTE: Primary ${cols[0]}, background/surface tone ${cols[1]}, accent highlights ${cols[2]}. `+
-    `STRICT TYPOGRAPHY & SPELLING RULE: All Indonesian text inside quotes MUST be rendered with clean modern bold sans-serif fonts and be spelled 100% correctly — double-check every single letter before rendering (watch out for letter pairs like l/I, rn/m, O/0, S/5). If unsure about a word, use a simpler synonym. Do NOT generate gibberish text, lorem-ipsum, or random alphabets. Include the brand name "${b}" clearly in every design. `+
-    infoBlock;
+  // 1) Models API dengan filter output_modalities=image (WAJIB filter)
+  try{
+    const url='https://openrouter.ai/api/v1/models?output_modalities=image';
+    const res=await fetch(url);
+    if(res.ok){
+      const json=await res.json();
+      (json.data||[]).forEach(raw=>{
+        const m=normalizeModel(raw,'models');
+        if(m)merged.set(m.id,m);
+      });
+    }
+  }catch(e){/* abaikan, lanjut ke endpoint berikutnya */}
 
-  return CONCEPTS.slice(0,n).map(([t,d])=>({t,p:`${styleDNA} LAYOUT CONCEPT (${t}): ${d}`}));
+  // 2) Katalog gambar khusus: /api/v1/images/models
+  try{
+    const res=await fetch('https://openrouter.ai/api/v1/images/models');
+    if(res.ok){
+      const json=await res.json();
+      const arr=json.data||json.models||json;
+      if(Array.isArray(arr)){
+        arr.forEach(raw=>{
+          const m=normalizeModel(raw,'images');
+          if(m&&!merged.has(m.id))merged.set(m.id,m);
+          else if(m&&merged.has(m.id)){
+            // gabungkan info pricing jika lebih lengkap
+            const old=merged.get(m.id);
+            if(m.pricePerImage!=null&&old.pricePerImage==null)merged.set(m.id,m);
+          }
+        });
+      }
+    }
+  }catch(e){/* abaikan */}
+
+  allModels=Array.from(merged.values());
+
+  // fallback jika dua endpoint gagal total
+  if(!allModels.length){
+    allModels=FALLBACK_MODELS;
+    $('rec').innerHTML='⚠️ Gagal memuat katalog live. Memakai 3 model cadangan. <button type="button" id="reloadCat">Coba Lagi</button>';
+    const rl=$('reloadCat');if(rl)rl.onclick=loadModelCatalog;
+  }else{
+    $('rec').textContent=`✅ ${allModels.length} model gambar berhasil dimuat dari OpenRouter.`;
+  }
+  renderModelList();
+  // pilih model pertama yang cocok jika model saat ini tidak ada di daftar
+  const cur=$('model').value.trim();
+  if(!allModels.some(m=>m.id===cur)&&allModels.length){
+    choose(allModels[0].id);
+  }
+}
+loadModelCatalog();
+
+/* ============================================================
+   DAFTAR MODEL DI UI
+   ============================================================ */
+function choose(id){
+  $('model').value=id;
+  st.set('fs_m',id);
+  renderModelList();
 }
 
+function renderModelList(){
+  const cur=$('model').value.trim();
+  const q=$('mq').value.trim().toLowerCase();
+  const onlyRef=$('onlyRef').checked;
+
+  let arr=allModels.filter(m=>{
+    if(onlyRef&&!(m.inp||[]).includes('image'))return false;
+    if(q&&!(m.name+m.id).toLowerCase().includes(q))return false;
+    return true;
+  });
+
+  if($('msort').value==='price'){
+    arr.sort((a,b)=>{
+      const pa=a.pricePerImage==null?1e9:a.pricePerImage;
+      const pb=b.pricePerImage==null?1e9:b.pricePerImage;
+      return pa-pb;
+    });
+  }else{
+    arr.sort((a,b)=>a.name.localeCompare(b.name));
+  }
+
+  // chip model cepat (preset)
+  const presets=allModels.slice(0,4);
+  $('chips').innerHTML=presets.map(p=>{
+    const sel=p.id===cur?' sel':'';
+    const free=p.pricePerImage===0?' free':'';
+    return`<button type="button" class="chip${sel}${free}" data-id="${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc(p.priceLabel)}</span></button>`;
+  }).join('');
+  $('chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>choose(c.dataset.id));
+
+  // rekomendasi termurah
+  const cheapest=arr.find(m=>m.pricePerImage!=null&&m.pricePerImage>=0);
+  if(cheapest&&cheapest.pricePerImage===0){
+    $('rec').innerHTML=`Gratis tersedia: <b>${esc(cheapest.name)}</b> <button type="button" id="pb">Pilih</button>`;
+  }else if(cheapest){
+    $('rec').innerHTML=`Termurah: <b>${esc(cheapest.name)}</b> (${esc(cheapest.priceLabel)}) <button type="button" id="pb">Pilih</button>`;
+  }else{
+    $('rec').textContent=`${allModels.length} model gambar tersedia. Pilih dari daftar di bawah.`;
+  }
+  const pb=$('pb');if(pb&&cheapest)pb.onclick=()=>choose(cheapest.id);
+
+  // daftar lengkap
+  const list=arr.slice(0,300);
+  $('mbox').innerHTML=list.map(m=>{
+    const sel=m.id===cur?' sel':'';
+    const free=m.pricePerImage===0?' free':'';
+    const ep=m.endpoint==='images'?' · endpoint gambar':' · chat';
+    return`<div class="mrow${sel}" data-id="${esc(m.id)}"><div class="t"><b>${esc(m.name)}</b><span class="pb${free}">${esc(m.priceLabel)}</span></div><div class="id">${esc(m.id)}${ep}</div></div>`;
+  }).join('')||'<div class="mrow">Tidak ada model yang cocok.</div>';
+
+  $('mbox').querySelectorAll('.mrow[data-id]').forEach(r=>{
+    r.onclick=()=>choose(r.dataset.id);
+  });
+
+  $('mcnt').textContent=`${list.length} dari ${allModels.length} model ditampilkan.`;
+}
+
+/* ============================================================
+   EVENT DASAR
+   ============================================================ */
 document.querySelectorAll('#cp .cp').forEach(b=>b.onclick=()=>{
   const v=b.dataset.v;$('count').value=v;$('pill').textContent=v+' Feed';
   if(!currentlyGenerating)$('go').textContent=`⚡ Generate ${v} Feed`;
@@ -301,7 +438,7 @@ function resizeImage(dataUrl,max=1400){
   return new Promise((resolve)=>{
     const img=new Image();
     img.onload=()=>{
-      let{w:width,h:height}=img;
+      let{width,height}=img;
       const ratio=Math.min(max/width,max/height,1);
       const w=Math.round(width*ratio),h=Math.round(height*ratio);
       const c=document.createElement('canvas');c.width=w;c.height=h;
@@ -353,47 +490,62 @@ $('rem').onchange=()=>{$('rem').checked?st.set('fs_k',$('key').value.trim()):st.
 $('clr').onclick=()=>{$('key').value='';$('rem').checked=false;st.del('fs_k');rBadge()};
 $('tg').onclick=()=>$('set').classList.toggle('open');
 
-let LIST=[{id:'google/gemini-2.5-flash-image',name:'Google: Gemini 2.5 Flash Image',inp:['text','image'],price:null,tok:'$0.30/M in'}];
-const PRESETS=[
-['Gemini 2.5 Flash','$0.30/M · Hemat & Cepat','google/gemini-2.5-flash-image'],
-['Gemini 3 Pro Image','Tajam · Cek harga','google/gemini-3-pro-image-preview'],
-['FLUX.2 Klein 4B','$0.014/MP · Cepat','black-forest-labs/flux.2-klein-4b'],
-['Recraft V4.1 (Free)','GRATIS · Cek kuota','recraft/recraft-v4.1-flash:free']
+$('mq').oninput=renderModelList;
+$('msort').onchange=renderModelList;
+$('onlyRef').onchange=renderModelList;
+
+/* ============================================================
+   PROMPT BUILDER
+   ============================================================ */
+const CAT_SCENE={
+  'food-cafe':'Warm cafe editorial mood. Place the exact beverage/drink product realistically on a textured wooden cafe table with natural window light, ceramic props, subtle steam or condensation, and modern magazine graphic framing.',
+  'food-catering':'Commercial culinary photography mood. Place the exact dish realistically on an elegant ceramic plate with natural morning sunlight, fresh ingredient garnishes, soft contact shadows, and appetizing editorial magazine graphic framing.',
+  'fashion':'High-end editorial fashion lookbook graphic. Studio softbox lighting, subtle architectural shadow backdrop, modern geometric border frames, stylish magazine typography.',
+  'beauty':'Luxury skincare & beauty social media poster. Soft diffused studio glow, clean aesthetic podium, subtle botanical or water-droplet accents, sleek minimalist editorial composition.',
+  'service':'Modern professional service poster. Clean geometric layout with subtle blue-tone gradient, floating UI cards, crisp iconography, agency-grade framing.',
+  'property':'Luxury real estate poster. Architectural composition with soft golden hour light, elegant serif accents, floating info card overlays.',
+  'edu':'Modern education poster. Clean study-desk context, playful yet professional layout, floating icons, high-contrast readable typography.',
+  'health':'Health & wellness poster. Fresh natural backdrop with botanical accents, dynamic diagonal frames, energetic yet clean typography.',
+  'digital':'Modern digital product poster. Sleek dark gradient with neon accent glow, floating device mockups, tech-forward composition.',
+  'default':'Modern commercial advertising social media poster. Layered depth cards, subtle drop shadows, clean geometric accents, textured premium background, agency-grade graphic design.'
+};
+
+const CONCEPTS=[
+  ['Hero Produk','HERO POST: Bold top title "SPESIAL HARI INI", large appetizing hero shot of the product on a styled surface, clean brand signature pill at the bottom.'],
+  ['Promo Spesial','PROMO POST: Diagonal split-card layout with a vibrant circular sticker badge "PROMO SPESIAL", dynamic product framing, and bold bottom CTA button "PESAN SEKARANG".'],
+  ['3 Keunggulan','FEATURES POST: Split editorial layout — product featured on the left, 3 sleek rounded badge cards on the right with short benefit statements (use contextually appropriate short Indonesian phrases like "100% SEGAR", "PORSI MANTAP", "SIAP ANTAR").'],
+  ['Menu & Harga','MENU SHOWCASE POST: Framed magazine card layout highlighting the product with a clean price tag ribbon and neat info banner at the bottom.'],
+  ['Testimoni','TESTIMONIAL POST: Warm lifestyle background with the product in the foreground and a floating white review card with 5 golden stars and a short Indonesian quote like "ENAK & BIKIN NAGIH!".'],
+  ['Di Balik Layar','BEHIND THE SCENES POST: Warm atmospheric craft close-up mood with soft bokeh, rustic props, and minimal storytelling badge "DIBUAT FRESH SETIAP HARI".'],
+  ['Cara Pesan','HOW TO ORDER POST: Clean modern infographic poster with the product at the center and 3 numbered step pills like "1. PILIH MENU", "2. CHAT WA", "3. DIANTAR".'],
+  ['Tips & Fakta','EDITORIAL TIP POST: Bold modern typography poster with a framed circular product inset and clean graphic dividers featuring a short relevant Indonesian tip headline.'],
+  ['Ajakan Order','CLOSING CTA POST: High-impact banner with bold header "YUK ORDER SEKARANG", rich layered background shapes, and clear contact card at the bottom.'],
+  ['Close-Up Detail','MACRO DETAIL POST: Dramatic close-up angle highlighting the rich texture and quality of the product with a sleek minimal tag "KUALITAS TERBAIK".'],
+  ['Paket Hemat','BUNDLE OFFER POST: Festive sunburst & layered card framing around the product with a prominent ribbon badge "PAKET HEMAT".'],
+  ['Terima Kasih','APPRECIATION POST: Warm aesthetic thank-you card layout with soft decorative borders, framed product shot, and headline "TERIMA KASIH PELANGGAN SETIA".']
 ];
-const fmt=n=>n<.01?Number(n).toFixed(4).replace(/0+$/,''):Number(n).toFixed(3).replace(/0+$/,'');
-function choose(id){$('model').value=id;st.set('fs_m',id);renderM()}
-function renderM(){
-  const cur=$('model').value.trim();
-  $('chips').innerHTML=PRESETS.map(p=>`<button type="button" class="chip${p[2]===cur?' sel':''}${p[1].includes('GRATIS')?' free':''}" data-id="${esc(p[2])}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></button>`).join('');
-  $('chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>choose(c.dataset.id));
-  const q=$('mq').value.trim().toLowerCase(),only=$('onlyRef').checked;
-  let arr=LIST.filter(m=>(!only||(m.inp||[]).includes('image'))&&(!q||(m.name+m.id).toLowerCase().includes(q)));
-  if($('msort').value==='price')arr.sort((a,b)=>(a.price??1e9)-(b.price??1e9));
-  else arr.sort((a,b)=>a.name.localeCompare(b.name));
-  const best=arr.find(m=>m.price>0);
-  $('rec').innerHTML=best?`Termurah: <b>${esc(best.name)}</b> ($${fmt(best.price)}) <button type="button" id="pb">Pilih</button>`:'Pilih model di bawah:';
-  if(best)$('pb').onclick=()=>choose(best.id);
-  $('mbox').innerHTML=arr.slice(0,200).map(m=>{
-    const pt=m.price!=null?(m.price===0?'GRATIS':'$'+fmt(m.price)):(m.tok||'token');
-    return`<div class="mrow${m.id===cur?' sel':''}" data-id="${esc(m.id)}"><div class="t"><b>${esc(m.name)}</b><span class="pb${m.price===0?' free':''}">${esc(pt)}</span></div><div class="id">${esc(m.id)}</div></div>`;
-  }).join('')||'<div class="mrow">Tidak ada model cocok</div>';
-  $('mbox').querySelectorAll('.mrow[data-id]').forEach(r=>r.onclick=()=>choose(r.dataset.id));
-  $('mcnt').textContent=`${arr.length} model ditampilkan.`;
+
+function buildPrompts(){
+  const n=+$('count').value||9, r=$('ratio').value,
+    b=($('brand').value.trim()||'Brand').slice(0,40),
+    catKey=$('cat').value,
+    cols=[$('c1').value,$('c2').value,$('c3').value],
+    ex=($('extra').value.trim()||'').slice(0,120);
+  const scene=CAT_SCENE[catKey]||CAT_SCENE.default;
+  const infoBlock=ex
+    ? `INFO SECTION (use verbatim, do not modify): "${ex}". If it contains a price or phone number, render it exactly. If not, do NOT invent any price or phone number — instead display "TANYA HARGA" or omit the price entirely.`
+    : `No price or contact info was provided. Do NOT invent any price, phone number, or WhatsApp link. If the layout requires a price area, display "TANYA HARGA" instead.`;
+
+  const styleDNA=
+    `Create a cohesive, agency-grade Instagram graphic design (${r} aspect ratio) for brand "${b}". `+
+    `CRITICAL PRODUCT RULE: Keep the exact product from the uploaded reference photo intact — do not alter its appearance, ingredients, color, or shape. Reposition and restyle the environment around it, never the product itself. `+
+    `VISUAL ENVIRONMENT & COMPOSITION: ${scene} Never leave the background as a plain flat solid color; always include rich depth, surface texture, soft shadows, and modern graphic layout elements (badges, frames, cards, or subtle gradients). `+
+    `STRICT BRAND PALETTE: Primary ${cols[0]}, background/surface tone ${cols[1]}, accent highlights ${cols[2]}. `+
+    `STRICT TYPOGRAPHY & SPELLING RULE: All Indonesian text inside quotes MUST be rendered with clean modern bold sans-serif fonts and be spelled 100% correctly — double-check every single letter before rendering. If unsure about a word, use a simpler synonym. Do NOT generate gibberish text, lorem-ipsum, or random alphabets. Include the brand name "${b}" clearly in every design. `+
+    infoBlock;
+
+  return CONCEPTS.slice(0,n).map(([t,d])=>({t,p:`${styleDNA} LAYOUT CONCEPT (${t}): ${d}`}));
 }
-(async()=>{
-  try{
-    const r=await(await fetch('https://openrouter.ai/api/v1/models')).json();
-    const im=(r.data||[]).filter(m=>(m.architecture?.output_modalities||[]).includes('image'));
-    if(im.length)LIST=im.map(m=>({
-      id:m.id,name:m.name||m.id,
-      inp:m.architecture?.input_modalities||['text'],
-      price:m.pricing?.image!=null?parseFloat(m.pricing.image):null,
-      tok:m.pricing?.prompt?`$${fmt(parseFloat(m.pricing.prompt)*1e6)}/M`:null
-    }));
-  }catch(e){}
-  renderM();
-})();
-$('mq').oninput=renderM;$('msort').onchange=renderM;$('onlyRef').onchange=renderM;
 
 function renderPr(prs){
   $('prsec').style.display='block';
@@ -409,6 +561,9 @@ function renderPr(prs){
   });
 }
 
+/* ============================================================
+   GENERATE GAMBAR — dukung chat completions & images endpoint
+   ============================================================ */
 async function urlToBlob(u){
   if(u.startsWith('data:')){
     const[h,b]=u.split(','),m=(h.match(/:(.*?);/)||[])[1]||'image/png',
@@ -425,12 +580,10 @@ function dlBlob(b,fn){
 }
 async function dlOne(u,fn){
   try{dlBlob(await urlToBlob(u),fn+'.png')}
-  catch(e){
-    const a=document.createElement('a');a.href=u;a.download=fn+'.png';a.target='_blank';a.rel='noopener';a.click();
-  }
+  catch(e){const a=document.createElement('a');a.href=u;a.download=fn+'.png';a.target='_blank';a.rel='noopener';a.click()}
 }
 
-function extractImageUrl(d){
+function extractImageFromChat(d){
   const m=d?.choices?.[0]?.message;
   if(!m)return null;
   if(Array.isArray(m.images)&&m.images[0]?.image_url?.url)return m.images[0].image_url.url;
@@ -446,9 +599,9 @@ function extractImageUrl(d){
   return null;
 }
 
-async function genOne(pObj,refUrl){
+async function genViaChat(prompt,refUrl){
   const key=currentKey,mod=currentMod,rat=currentRat;
-  const ct=[{type:'text',text:pObj.p}];
+  const ct=[{type:'text',text:prompt}];
   if(photo?.dataUrl)ct.push({type:'image_url',image_url:{url:photo.dataUrl}});
   if(refUrl&&refUrl!==photo?.dataUrl)ct.push({type:'image_url',image_url:{url:refUrl}});
 
@@ -464,21 +617,75 @@ async function genOne(pObj,refUrl){
   const d=await r.json().catch(()=>({}));
 
   if(!r.ok){
-    const errMsg=d?.error?.message||('HTTP '+r.status);
-    if(!unsupportedConfigModels.has(mod)&&/image_config|aspect.?ratio|unsupported|unknown|invalid/i.test(errMsg)){
+    const msg=d?.error?.message||('HTTP '+r.status);
+    if(!unsupportedConfigModels.has(mod)&&/image_config|aspect.?ratio|unsupported|unknown|invalid/i.test(msg)){
       unsupportedConfigModels.add(mod);
-      return genOne(pObj,refUrl);
+      return genViaChat(prompt,refUrl);
     }
-    throw new Error(errMsg);
+    throw new Error(msg);
   }
-  const u=extractImageUrl(d);
-  if(!u)throw new Error('Model tidak mengembalikan gambar. Coba model lain.');
+  const u=extractImageFromChat(d);
+  if(!u)throw new Error('Model tidak mengembalikan gambar.');
   return u;
 }
 
+async function genViaImages(prompt,refUrl){
+  const key=currentKey,mod=currentMod,rat=currentRat;
+  const body={model:mod,prompt:prompt,aspect_ratio:rat,n:1};
+  if(refUrl||photo?.dataUrl){
+    const refs=[];
+    if(photo?.dataUrl)refs.push({type:'image_url',image_url:{url:photo.dataUrl}});
+    if(refUrl&&refUrl!==photo?.dataUrl)refs.push({type:'image_url',image_url:{url:refUrl}});
+    if(refs.length)body.input_references=refs;
+  }
+  const r=await fetch('https://openrouter.ai/api/v1/images',{
+    method:'POST',
+    headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':location.href,'X-Title':'Feed Studio'},
+    body:JSON.stringify(body),
+    signal:currentAbort?.signal
+  });
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d?.error?.message||('HTTP '+r.status));
+
+  const b64=d?.data?.[0]?.b64_json;
+  if(b64)return `data:image/png;base64,${b64}`;
+  const url=d?.data?.[0]?.url;
+  if(url)return url;
+  throw new Error('API gambar tidak mengembalikan hasil.');
+}
+
+function modelMeta(id){
+  return allModels.find(m=>m.id===id)||null;
+}
+
+async function genOne(pObj,refUrl){
+  const meta=modelMeta(currentMod);
+  const endpoint=meta?.endpoint||'chat';
+  if(endpoint==='images'){
+    try{
+      return await genViaImages(pObj.p,refUrl);
+    }catch(e){
+      // beberapa model images-only ternyata juga bisa chat; coba sekali
+      if(/chat|404|not found/i.test(e.message||'')){
+        return await genViaChat(pObj.p,refUrl);
+      }
+      throw e;
+    }
+  }
+  // default chat
+  try{
+    return await genViaChat(pObj.p,refUrl);
+  }catch(e){
+    // jika model chat ternyata images-only
+    if(/images endpoint|not support chat|404/i.test(e.message||'')){
+      return await genViaImages(pObj.p,refUrl);
+    }
+    throw e;
+  }
+}
+
 function tileError(i,msg){
-  const tile=$('grid').children[i];
-  if(!tile)return;
+  const tile=$('grid').children[i];if(!tile)return;
   const gid=genId;
   tile.innerHTML=`<div class="tile-err"><span>⚠ Gagal</span><button type="button">Coba Lagi</button></div>`;
   tile.querySelector('button').onclick=async()=>{
@@ -501,8 +708,7 @@ function tileError(i,msg){
 
 function setDone(i,u,t){
   results[i]=u;
-  const tile=$('grid').children[i];
-  if(!tile)return;
+  const tile=$('grid').children[i];if(!tile)return;
   const fn=`${String(i+1).padStart(2,'0')}-${t.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'feed'}`;
   tile.innerHTML=`<img src="${u}" alt="${esc(t)}"><div class="bar"><button type="button" class="d" aria-label="Unduh">⬇️</button><button type="button" class="r" aria-label="Ulang">🔄</button></div>`;
   tile.querySelector('img').onclick=()=>{
@@ -567,20 +773,21 @@ function cancelGeneration(){
   $('msg').className='msg warn';
   $('msg').textContent='⏹ Dibatalkan. Hasil yang sudah jadi tetap bisa diunduh.';
   Array.from($('grid').children).forEach((tile,i)=>{
-    if(!results[i]&&!tile.querySelector('img')){
-      tile.innerHTML='<div style="color:#999">Dibatalkan</div>';
-    }
+    if(!results[i]&&!tile.querySelector('img'))tile.innerHTML='<div style="color:#999">Dibatalkan</div>';
   });
   updateFailBtn();
   if(results.some(Boolean))$('tbar').style.display='flex';
 }
 
+/* ============================================================
+   TOMBOL GENERATE
+   ============================================================ */
 $('go').onclick=async()=>{
   if(currentlyGenerating){cancelGeneration();return;}
 
   const prs=buildPrompts();curPr=prs;
   const key=$('key').value.trim();
-  const mod=$('model').value.trim()||'google/gemini-2.5-flash-image';
+  const mod=$('model').value.trim();
   const rat=$('ratio').value;
   currentKey=key;currentMod=mod;currentRat=rat;
 
@@ -595,8 +802,14 @@ $('go').onclick=async()=>{
   }
   if(!photo?.dataUrl){
     $('msg').className='msg err';
-    $('msg').textContent='⚠️ Upload foto produk terlebih dahulu supaya AI tahu produk apa yang dibuat.';
+    $('msg').textContent='⚠️ Upload foto produk terlebih dahulu.';
     $('drop').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  if(!mod){
+    $('msg').className='msg err';
+    $('msg').textContent='Pilih model gambar terlebih dahulu.';
+    $('set').classList.add('open');
     return;
   }
 
@@ -622,7 +835,7 @@ $('go').onclick=async()=>{
       if(thisGen!==genId)return;
       setDone(i,u,prs[i].t);
     }catch(e){
-      if(e.name==='AbortError'){return}
+      if(e.name==='AbortError')return;
       if(thisGen!==genId)return;
       failed++;
       tileError(i,e.message||'Gagal');
@@ -647,13 +860,12 @@ $('go').onclick=async()=>{
     }
   }else{
     $('msg').className='msg err';
-    $('msg').textContent='Semua gagal. Coba cek API key, kredit, atau ganti model.';
+    $('msg').textContent='Semua gagal. Cek API key, kredit, atau ganti model.';
   }
 };
 
 $('retryFail').onclick=async()=>{
-  const fails=[];
-  results.forEach((u,i)=>{if(!u)fails.push(i)});
+  const fails=[];results.forEach((u,i)=>{if(!u)fails.push(i)});
   if(!fails.length)return;
   if(!currentKey){$('msg').className='msg err';$('msg').textContent='Isi API key dulu.';return}
   genId++;
